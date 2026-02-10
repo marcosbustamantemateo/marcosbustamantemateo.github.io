@@ -185,24 +185,28 @@
   /* Neon text effects */
   .text-neon-green {
     color: hsl(var(--neon-green));
-    text-shadow: 0 0 10px hsl(var(--neon-green) / 0.5),
+    text-shadow:
+      0 0 10px hsl(var(--neon-green) / 0.5),
       0 0 20px hsl(var(--neon-green) / 0.3);
   }
 
   .text-neon-blue {
     color: hsl(var(--neon-blue));
-    text-shadow: 0 0 10px hsl(var(--neon-blue) / 0.5),
+    text-shadow:
+      0 0 10px hsl(var(--neon-blue) / 0.5),
       0 0 20px hsl(var(--neon-blue) / 0.3);
   }
 
   /* Glow effects */
   .glow-green {
-    box-shadow: 0 0 20px hsl(var(--neon-green) / 0.4),
+    box-shadow:
+      0 0 20px hsl(var(--neon-green) / 0.4),
       0 0 40px hsl(var(--neon-green) / 0.2);
   }
 
   .glow-blue {
-    box-shadow: 0 0 20px hsl(var(--neon-blue) / 0.4),
+    box-shadow:
+      0 0 20px hsl(var(--neon-blue) / 0.4),
       0 0 40px hsl(var(--neon-blue) / 0.2);
   }
 
@@ -228,9 +232,12 @@
     padding: 1px;
     border-radius: inherit;
     background: var(--gradient-primary);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
       linear-gradient(#fff 0 0);
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
   }
@@ -285,4 +292,26 @@
       -webkit-overflow-scrolling: touch;
     }
   }
+}
+
+/* Ocultar badge de reCAPTCHA v3 (usamos texto legal en el formulario) */
+.grecaptcha-badge {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Estilo del texto legal mostrado en el formulario */
+.recaptcha-note {
+  color: rgba(107, 114, 128, 1); /* tailwind text-muted-foreground */
+  margin-top: 0.25rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.25rem;
+}
+.recaptcha-note a {
+  color: inherit;
+  text-decoration: underline;
+}
+.recaptcha-note a:hover {
+  text-decoration: none;
 }

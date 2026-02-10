@@ -517,7 +517,28 @@ export const ContactSection = ({ language }: ContactSectionProps) => {
                   />
                 </div>
 
-                {/* reCAPTCHA v3 runs invisibly on submit; no visible widget here */}
+                {/* Texto legal de reCAPTCHA (se oculta el badge visual) */}
+                <div className="text-sm text-muted-foreground recaptcha-note">
+                  Este sitio está protegido por reCAPTCHA y se aplican la&nbsp;
+                  <a
+                    href="https://policies.google.com/privacy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline"
+                  >
+                    Política de Privacidad
+                  </a>
+                  &nbsp;y los&nbsp;
+                  <a
+                    href="https://policies.google.com/terms"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline"
+                  >
+                    Términos de Servicio
+                  </a>
+                  &nbsp;de Google.
+                </div>
 
                 <Button
                   type="submit"
