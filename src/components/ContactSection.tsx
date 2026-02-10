@@ -13,8 +13,7 @@ import {
 } from "lucide-react";
 import { AnimatedSection } from "@/hooks/useScrollAnimation";
 import { trackContactClick } from "@/analytics/events";
-import { useState, useRef } from "react";
-import ReCAPTCHA from "react-google-recaptcha";
+import { useState, useEffect } from "react";
 import { ValidationModal } from "@/components/ValidationModal";
 import { SuccessModal } from "@/components/SuccessModal";
 import { db } from "@/config/firebase";
@@ -111,7 +110,20 @@ const translations = {
 export const ContactSection = ({ language }: ContactSectionProps) => {
   const t = translations[language];
   const siteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY || "";
-  const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const contactApiUrl = import.meta.env.VITE_CONTACT_API_URL || "/api/contact";
+  useEffect(() => {
+    if (!siteKey) return;
+    if ((window as any).grecaptcha) return;
+    const script = document.createElement("script");
+    script.src = `https://www.google.com/recaptcha/api.js?render=${siteKey}`;
+    script.async = true;
+    document.head.appendChild(script);
+    return () => {
+      try {
+        document.head.removeChild(script);
+      } catch (_) {}
+    };
+  }, [siteKey]);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -182,14 +194,7 @@ export const ContactSection = ({ language }: ContactSectionProps) => {
       newFieldErrors.message = true;
     }
 
-    // Validate reCAPTCHA (only if configured)
-    if (siteKey) {
-      const token = recaptchaRef.current?.getValue();
-      if (!token) {
-        errors.push(t.errorCaptchaRequired);
-        newFieldErrors.captcha = true;
-      }
-    }
+    // reCAPTCHA v3 token will be requested on submit, validation here is only for form fields
 
     setFieldErrors(newFieldErrors);
 
@@ -203,7 +208,7 @@ export const ContactSection = ({ language }: ContactSectionProps) => {
   };
 
   const handleFormChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -242,60 +247,62 @@ export const ContactSection = ({ language }: ContactSectionProps) => {
     setIsSubmitting(true);
 
     try {
-      // Guardar en Firestore
-      await addDoc(collection(db, "messages"), {
-        name: formData.name,
-        email: formData.email,
-        subject: formData.subject,
-        message: formData.message,
-        createdAt: serverTimestamp(),
-        read: false,
-      });
-      console.log("✅ Mensaje guardado en Firestore");
-
-      // Enviar a Telegram
-      const telegramToken = import.meta.env.VITE_TELEGRAM_BOT_TOKEN;
-      const chatId = import.meta.env.VITE_TELEGRAM_CHAT_ID;
-      const telegramMessage = `📧 Nuevo mensaje de contacto\n\n👤 Nombre: ${formData.name}\n📧 Email: ${formData.email}\n📌 Asunto: ${formData.subject}\n\n💬 Mensaje:\n${formData.message}`;
-
-      const response = await fetch(
-        `https://api.telegram.org/bot${telegramToken}/sendMessage`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            chat_id: Number(chatId),
-            text: telegramMessage,
-          }),
+      // request token from reCAPTCHA v3 and POST to backend for verification + saving
+      if (siteKey) {
+        if (!(window as any).grecaptcha) {
+          throw new Error("reCAPTCHA not loaded");
         }
-      );
 
-      const data = await response.json();
+        await new Promise<void>((resolve) =>
+          (window as any).grecaptcha.ready(() => resolve()),
+        );
 
-      if (response.ok) {
-        console.log("✅ Mensaje enviado a Telegram exitosamente");
+        const token: string = await (window as any).grecaptcha.execute(
+          siteKey,
+          {
+            action: "contact",
+          },
+        );
+
+        const resp = await fetch(contactApiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...formData, token }),
+        });
+
+        if (!resp.ok) {
+          const body = await resp.json().catch(() => ({}));
+          throw new Error(body?.message || "Error sending message");
+        }
+
+        // success: clear form
+        setFormData({ name: "", email: "", subject: "", message: "" });
+        setFieldErrors({
+          name: false,
+          email: false,
+          subject: false,
+          message: false,
+        });
+        setShowSuccessModal(true);
       } else {
-        console.error("❌ Error al enviar a Telegram:", data);
+        // fallback: if no recaptcha configured, keep previous behavior (client-side save)
+        await addDoc(collection(db, "messages"), {
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+          createdAt: serverTimestamp(),
+          read: false,
+        });
+        setFormData({ name: "", email: "", subject: "", message: "" });
+        setFieldErrors({
+          name: false,
+          email: false,
+          subject: false,
+          message: false,
+        });
+        setShowSuccessModal(true);
       }
-
-      // Limpiar formulario
-      setFormData({
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
-      });
-      recaptchaRef.current?.reset();
-      setFieldErrors({
-        name: false,
-        email: false,
-        subject: false,
-        message: false,
-        captcha: false,
-      });
-      setShowSuccessModal(true);
     } catch (error) {
       console.error("❌ Error:", error);
     } finally {
@@ -385,7 +392,7 @@ export const ContactSection = ({ language }: ContactSectionProps) => {
                       window.open(
                         "https://www.linkedin.com/in/marcos-bustamante/",
                         "_blank",
-                        "noopener,noreferrer"
+                        "noopener,noreferrer",
                       );
                     }, 100);
                   }}
@@ -408,7 +415,7 @@ export const ContactSection = ({ language }: ContactSectionProps) => {
                       window.open(
                         "https://github.com/marcosbustamantemateo",
                         "_blank",
-                        "noopener,noreferrer"
+                        "noopener,noreferrer",
                       );
                     }, 100);
                   }}
@@ -510,18 +517,7 @@ export const ContactSection = ({ language }: ContactSectionProps) => {
                   />
                 </div>
 
-                {siteKey ? (
-                  <div
-                    className={`flex justify-center ${
-                      fieldErrors.captcha
-                        ? "ring-1 ring-red-500 rounded-md p-1"
-                        : ""
-                    }
-                  `}
-                  >
-                    <ReCAPTCHA ref={recaptchaRef} sitekey={siteKey} />
-                  </div>
-                ) : null}
+                {/* reCAPTCHA v3 runs invisibly on submit; no visible widget here */}
 
                 <Button
                   type="submit"

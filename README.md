@@ -35,7 +35,7 @@ Portfolio profesional desarrollado con React, TypeScript, Vite y Firebase. Siste
 - **Formulario de Contacto**: Con validaciones personalizadas en modal
 - **Validaciones en Modal**: Interfaz elegante con errores centrados en pantalla
 - **Integración Telegram**: Envío automático de mensajes a Telegram Bot
-- **Google reCAPTCHA v2**: Protección contra spam y bots con checkbox verificable
+- **Google reCAPTCHA v3**: Protección invisible basada en score (sin checkbox). El cliente solicita un token y el servidor lo verifica con el secret.
 - **Confirmación Visual**: Reseteo del formulario después de envío exitoso
 
 ### Colecciones Firebase
@@ -86,7 +86,7 @@ Sistema completo de gestión con interfaz de administración que permite:
 - **shadcn/ui** - Componentes UI
 - **Lucide React** - Iconos
 - **Framer Motion** - Animaciones avanzadas
-- **react-google-recaptcha** - Integración con reCAPTCHA v2
+- **Google reCAPTCHA v3** - Integración cliente con grecaptcha (token invisible, evaluación por score)
 
 ### Backend & Storage
 
@@ -221,8 +221,11 @@ VITE_FIREBASE_MEASUREMENT_ID=tu_measurement_id
 VITE_TELEGRAM_BOT_TOKEN=tu_bot_token
 VITE_TELEGRAM_CHAT_ID=tu_chat_id
 
-# Google reCAPTCHA v2 Configuration (Opcional)
+# Google reCAPTCHA v3 Configuration (Opcional)
 VITE_RECAPTCHA_SITE_KEY=tu_site_key
+VITE_CONTACT_API_URL=http://localhost:5001/<project>/us-central1/api/contact
+# Server secret: NO lo pongas en el frontend. Guarda el secret en la configuración de Firebase Functions:
+# firebase functions:config:set recaptcha.secret="TU_SECRET_RECAPTCHA"
 ```
 
 **Obtener credenciales:**
