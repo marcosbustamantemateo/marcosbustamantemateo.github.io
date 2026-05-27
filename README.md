@@ -718,7 +718,7 @@ Este proyecto es de código abierto. Siéntete libre de usarlo como base para tu
 
 ## 👨‍💻 Autor
 
-**Marcos Bustamante Mateo**
+**Marcos Bustamante**
 
 - LinkedIn: [marcosbustamantemateo](https://www.linkedin.com/in/marcosbustamantemateo/)
 - GitHub: [@marcosbustamantemateo](https://github.com/marcosbustamantemateo)

@@ -33,7 +33,7 @@ export default function Footer() {
                 className="flex items-center gap-2 text-sm text-white/90 hover:text-neon-blue transition-colors"
               >
                 <Mail className="w-4 h-4" />
-                <span>marcosbustamantemateo@gmail.com</span>
+                <span>Enviar correo</span>
               </a>
             </div>
           </div>
