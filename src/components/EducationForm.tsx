@@ -1,10 +1,8 @@
 import { useState, FormEvent } from "react";
 import {
-  addDoc,
   doc,
   serverTimestamp,
   setDoc,
-  collection,
 } from "firebase/firestore";
 import { db } from "@/config/firebase";
 import { Education } from "@/hooks/useEducationCRUD";
@@ -39,16 +37,6 @@ export default function EducationForm({
   // Parse existing period if editing
   const parsedPeriodEs = education?.period.es
     ? parsePeriod(education.period.es)
-    : {
-        startMonth: "01",
-        startYear: new Date().getFullYear().toString(),
-        endMonth: "",
-        endYear: "",
-        isPresent: true,
-      };
-
-  const parsedPeriodEn = education?.period.en
-    ? parsePeriod(education.period.en)
     : {
         startMonth: "01",
         startYear: new Date().getFullYear().toString(),

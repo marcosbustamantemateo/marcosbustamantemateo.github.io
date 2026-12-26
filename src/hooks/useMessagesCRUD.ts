@@ -7,6 +7,7 @@ import {
   deleteDoc,
   doc,
   updateDoc,
+  type Timestamp,
 } from "firebase/firestore";
 import { db } from "@/config/firebase";
 
@@ -16,7 +17,7 @@ export interface Message {
   email: string;
   subject: string;
   message: string;
-  createdAt: any;
+  createdAt: Timestamp | null;
   read: boolean;
 }
 
@@ -55,9 +56,9 @@ export const useMessagesCRUD = () => {
     try {
       await deleteDoc(doc(db, "messages", id));
       console.log("✅ Mensaje eliminado");
-    } catch (err: any) {
+    } catch (err) {
       console.error("❌ Error al eliminar mensaje:", err);
-      setError(err.message);
+      setError((err as Error).message);
       throw err;
     }
   };
@@ -68,9 +69,9 @@ export const useMessagesCRUD = () => {
         read: !currentStatus,
       });
       console.log("✅ Estado actualizado");
-    } catch (err: any) {
+    } catch (err) {
       console.error("❌ Error al actualizar estado:", err);
-      setError(err.message);
+      setError((err as Error).message);
       throw err;
     }
   };

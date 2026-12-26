@@ -15,6 +15,3 @@ const app = initializeApp(firebaseConfig);
 
 export const db = getFirestore(app);
 export const auth = getAuth(app);
-
-// Analytics removed - using gtag.js directly from index.html
-export const analytics = null;

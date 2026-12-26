@@ -12,7 +12,7 @@ import ProgrammingLanguageList from "@/components/ProgrammingLanguageList";
 import { MessageList } from "@/components/MessageList";
 import { Button } from "@/components/ui/button";
 import { LogOut, Loader2, User, ArrowLeft } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -43,14 +43,6 @@ export default function Admin() {
     { value: "testimonials", label: "Testimonios" },
     { value: "config", label: "Configuración" },
   ];
-
-  // Disable scroll snap effect for admin pages
-  useEffect(() => {
-    document.documentElement.classList.add("no-scroll-snap");
-    return () => {
-      document.documentElement.classList.remove("no-scroll-snap");
-    };
-  }, []);
 
   const handleLogout = async () => {
     try {

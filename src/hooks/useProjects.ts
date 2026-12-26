@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { collection, onSnapshot, query, orderBy } from "firebase/firestore";
+import { collection, onSnapshot, query, orderBy, type Timestamp } from "firebase/firestore";
 import { db } from "@/config/firebase";
 
 export interface Project {
@@ -16,7 +16,7 @@ export interface Project {
   link: string;
   comingSoon: boolean;
   order?: number;
-  createdAt?: any;
+  createdAt?: Timestamp;
 }
 
 export const useProjects = () => {
@@ -47,9 +47,9 @@ export const useProjects = () => {
       );
 
       return () => unsubscribe();
-    } catch (err: any) {
+    } catch (err) {
       console.error("Error setting up listener:", err);
-      setError(err.message);
+      setError((err as Error).message);
       setLoading(false);
     }
   }, []);

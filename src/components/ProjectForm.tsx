@@ -1,4 +1,4 @@
-import { useState, FormEvent, useEffect } from "react";
+import { useState, FormEvent } from "react";
 import {
   collection,
   addDoc,
@@ -51,7 +51,7 @@ export default function ProjectForm({
 }: ProjectFormProps) {
   const [formData, setFormData] = useState({
     title: project?.title || "",
-    titleEn: (project as any)?.titleEn || "",
+    titleEn: project?.titleEn || "",
     descriptionEs: project?.description.es || "",
     descriptionEn: project?.description.en || "",
     imageUrl: project?.imageUrl || "",

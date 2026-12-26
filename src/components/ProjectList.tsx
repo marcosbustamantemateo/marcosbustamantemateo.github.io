@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { collection, deleteDoc, doc, updateDoc } from "firebase/firestore";
+import { deleteDoc, doc } from "firebase/firestore";
 import { db } from "@/config/firebase";
 import { useProjects, Project } from "@/hooks/useProjects";
 import { Button } from "@/components/ui/button";

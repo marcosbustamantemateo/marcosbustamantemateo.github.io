@@ -1,39 +1,35 @@
 [
   {
     "id": "1",
-    "company": "Innovation Strateggies SLU - A Siemens Company",
+    "company": "Innovation Strategies (Siemens)",
     "position": {
-      "es": "Desarrollador Senior de Software",
-      "en": "Senior Software Developer"
+      "es": "Desarrollador senior de software",
+      "en": "Senior software developer"
     },
     "period": {
-      "es": "10/2023 – Presente 2 años y 2 meses",
-      "en": "10/2023 – Present 2 years and 2 months"
+      "es": "10/2023 – Presente 3 años y 2 meses",
+      "en": "10/2023 – Present 3 years and 2 months"
     },
     "description": {
-      "es": "Desarrollo, mantenimiento y soporte en .NET, Python y Javascript. Despliegues con Docker en ecosistema Azure (Key vault, App service, BBDD, Logic Apps, y Azure Functions entre otros) con exposición puntual a Kubernetes. Participación en toma de requisitos con clientes, estimaciones de horas y planificaciones de desarrollo.",
-      "en": "Development, maintenance and support in .NET, Python and JavaScript. Deployments with Docker in the Azure ecosystem (Key Vault, App Service, Databases, Logic Apps, Azure Functions, among others) with occasional exposure to Kubernetes. Participation in requirements gathering with clients, time estimations and development planning."
+      "es": "Desarrollo, mantenimiento y soporte de aplicaciones en .NET, Python y JavaScript. Las despliego con Docker en Azure: App Service, Azure Functions, Logic Apps, Key Vault y bases de datos, con algo de Kubernetes. También participo en la toma de requisitos con clientes, la estimación de horas y la planificación.",
+      "en": "I develop, maintain and support applications in .NET, Python and JavaScript. I deploy them with Docker on Azure: App Service, Azure Functions, Logic Apps, Key Vault and databases, with some Kubernetes. I also take part in requirements gathering with clients, estimates and planning."
     },
     "technologies": [
-      "ASP.NET",
-      "React.js",
-      "Azure Databricks",
       "C#",
-      "Microsoft Azure",
-      "Azure Data Factory",
+      "ASP.NET",
       "Python",
-      "Microsoft SQL Server",
-      "Entity Framework",
-      "Git",
-      "HTML",
-      "JSON",
-      "Microsoft Power BI",
-      "Postman",
-      "Redux",
+      "Django",
+      "React.js",
       "TypeScript",
+      "Redux",
+      "Microsoft Azure",
       "Docker",
       "Kubernetes",
-      "Django"
+      "Microsoft SQL Server",
+      "Entity Framework",
+      "Azure Data Factory",
+      "Azure Databricks",
+      "Microsoft Power BI"
     ],
     "order": 1
   },
@@ -41,31 +37,26 @@
     "id": "2",
     "company": "Ansotec",
     "position": {
-      "es": "Responsable técnico Departamento MES",
-      "en": "Technical Manager MES Department"
+      "es": "Responsable técnico, departamento MES",
+      "en": "Technical lead, MES department"
     },
     "period": {
       "es": "01/2023 – 10/2023 9 meses",
       "en": "01/2023 – 10/2023 9 months"
     },
     "description": {
-      "es": "Supervisión de nuevos desarrollos, diseño de arquitecturas enfocadas a microservicios y organización de equipo a nivel técnico.",
-      "en": "Supervision of new developments, design of microservices-focused architectures and technical team organization."
+      "es": "Supervisé los nuevos desarrollos, diseñé arquitecturas orientadas a microservicios y organicé al equipo a nivel técnico.",
+      "en": "I supervised new development, designed microservice-oriented architectures and organised the team's technical work."
     },
     "technologies": [
-      "JSON",
-      "ASP.NET",
-      "SQL",
-      "Svelte",
-      "Microsoft SQL Server",
       "C#",
-      "Microsoft Power BI",
-      "Servicios web de RESTful",
-      "Team Foundation Server (TFS)",
+      "ASP.NET",
       "Entity Framework",
-      "jQuery",
+      "Microsoft SQL Server",
+      "Svelte",
       "JavaScript",
-      "HTML"
+      "Microsoft Power BI",
+      "Team Foundation Server (TFS)"
     ],
     "order": 2
   },
@@ -73,31 +64,26 @@
     "id": "3",
     "company": "Ansotec",
     "position": {
-      "es": "Desarrollador Senior de Software Departamento MES",
-      "en": "Senior Software Developer MES Department"
+      "es": "Desarrollador senior, departamento MES",
+      "en": "Senior developer, MES department"
     },
     "period": {
       "es": "01/2022 – 02/2023 1 año y 1 mes",
       "en": "01/2022 – 02/2023 1 year and 1 month"
     },
     "description": {
-      "es": "Planificación y desarrollo de proyectos ad-hoc: desde recolección de requisitos, diseño y ejecución hasta despliegue y puesta en producción, así como integración continua y despliegue continuo.",
-      "en": "Planning and development of ad-hoc projects: from requirements gathering, design and execution to deployment and commissioning as well as continuous integration and deployment."
+      "es": "Llevé proyectos a medida de principio a fin: requisitos, diseño, desarrollo, despliegue y puesta en producción, con integración y entrega continuas.",
+      "en": "I took custom projects from start to finish: requirements, design, development, deployment and go-live, with continuous integration and delivery."
     },
     "technologies": [
-      "JSON",
-      "ASP.NET",
-      "SQL",
-      "Svelte",
-      "Microsoft SQL Server",
       "C#",
-      "Microsoft Power BI",
-      "Servicios web de RESTful",
-      "Team Foundation Server (TFS)",
+      "ASP.NET",
       "Entity Framework",
-      "jQuery",
+      "Microsoft SQL Server",
+      "Svelte",
       "JavaScript",
-      "HTML"
+      "Microsoft Power BI",
+      "Team Foundation Server (TFS)"
     ],
     "order": 3
   },
@@ -105,31 +91,26 @@
     "id": "4",
     "company": "Ansotec",
     "position": {
-      "es": "Desarrollador de Software Departamento MES",
-      "en": "Software Developer MES Department"
+      "es": "Desarrollador de software, departamento MES",
+      "en": "Software developer, MES department"
     },
     "period": {
       "es": "09/2020 – 01/2022 1 año y 4 meses",
       "en": "09/2020 – 01/2022 1 year and 4 months"
     },
     "description": {
-      "es": "Desarrollo de software enfocado a la transformación digital en el ámbito de la industria 4.0. Gestión de órdenes de Fabricación, integración con sistemas ERP, Gestión de Materiales, Trazabilidad y Genealogía, Autocontrol de Lotes, Gestión de consumos de Energía, Gestión de OEE/DTM, Indicadores de Métricas de productividad (KPI's), Gestión de Personal, Gestión de Calidad, Gestión Mantenimiento, Gestión de Recetas y Fórmulas Maestras BATCH.",
-      "en": "Software development focused on digital transformation in the field of Industry 4.0. Manufacturing order management, ERP system integration, Material Management, Traceability and Genealogy, Batch Self-control, Energy consumption management, OEE/DTM management, Productivity metrics indicators (KPI's), Personnel management, Quality management, Maintenance management, Batch Recipes and Master Formulas management."
+      "es": "Desarrollé software de Industria 4.0 para planta: órdenes de fabricación, integración con ERP, materiales, trazabilidad y genealogía, autocontrol de lotes, consumos de energía, OEE, indicadores de productividad, personal, calidad, mantenimiento, y recetas y fórmulas maestras (batch).",
+      "en": "I built Industry 4.0 software for the shop floor: manufacturing orders, ERP integration, materials, traceability and genealogy, batch self-inspection, energy consumption, OEE, productivity KPIs, personnel, quality, maintenance, and batch recipes and master formulas."
     },
     "technologies": [
-      "JSON",
-      "ASP.NET",
-      "SQL",
-      "Svelte",
-      "Microsoft SQL Server",
       "C#",
-      "Microsoft Power BI",
-      "Servicios web de RESTful",
-      "Team Foundation Server (TFS)",
+      "ASP.NET",
       "Entity Framework",
-      "jQuery",
+      "Microsoft SQL Server",
+      "Svelte",
       "JavaScript",
-      "HTML"
+      "Microsoft Power BI",
+      "Team Foundation Server (TFS)"
     ],
     "order": 4
   },
@@ -137,42 +118,29 @@
     "id": "5",
     "company": "Upwork",
     "position": {
-      "es": "Desarrollador Software Freelance",
-      "en": "Freelance Software Developer"
+      "es": "Desarrollador freelance",
+      "en": "Freelance developer"
     },
     "period": {
       "es": "11/2019 – 09/2020 10 meses",
       "en": "11/2019 – 09/2020 10 months"
     },
     "description": {
-      "es": "Desarrollo y mantenimiento de cualquier solicitud de software (web, escritorio o móvil) por parte del cliente.",
-      "en": "Development and maintenance of any software request (web, desktop or mobile) from the client."
+      "es": "Desarrollo y mantenimiento de aplicaciones web, de escritorio y móviles para clientes directos.",
+      "en": "Development and maintenance of web, desktop and mobile applications for direct clients."
     },
     "technologies": [
-      "MySQL",
-      "angular",
-      "JSON",
-      "ASP.NET",
-      "SQL",
-      "MongoDB",
-      "Node.js",
-      "Java EE",
-      "React.js",
       "C#",
-      "Hibernate",
-      "Xamarin",
-      "Spring Boot",
-      "Servicios web de RESTful",
-      "Git",
-      "Maven",
-      "Spring Framework",
-      "Spring MVC",
-      "jQuery",
+      "ASP.NET",
       "Java",
-      "Java Servlet",
+      "Spring Boot",
+      "Node.js",
+      "React.js",
+      "Angular",
       "TypeScript",
-      "JavaScript",
-      "HTML"
+      "Xamarin",
+      "MySQL",
+      "MongoDB"
     ],
     "order": 5
   },
@@ -180,37 +148,26 @@
     "id": "6",
     "company": "Fujitsu",
     "position": {
-      "es": "Desarrollador de Software",
-      "en": "Software Developer"
+      "es": "Desarrollador de software",
+      "en": "Software developer"
     },
     "period": {
       "es": "01/2019 – 06/2019 5 meses",
       "en": "01/2019 – 06/2019 5 months"
     },
     "description": {
-      "es": "Programación web con tecnologías como Spring Boot, Spring Data, Spring Rest, JPA, Hibernate, QueryDSL y JUnit para backend y React, Redux, CSS3 y HTML5 para frontend.",
-      "en": "Web programming with technologies such as Spring Boot, Spring Data, Spring Rest, JPA, Hibernate, QueryDSL and JUnit for backend and React, Redux, CSS3 and HTML5 for frontend."
+      "es": "Aplicaciones web con Spring Boot, JPA, Hibernate, QueryDSL y JUnit en el servidor, y React con Redux en el cliente.",
+      "en": "Web applications with Spring Boot, JPA, Hibernate, QueryDSL and JUnit on the server, and React with Redux on the client."
     },
     "technologies": [
-      "JSON",
-      "SQL",
-      "Node.js",
-      "Java EE",
-      "React.js",
-      "Hibernate",
-      "Spring Boot",
-      "Servicios web de RESTful",
-      "Redux",
-      "Git",
-      "Maven",
-      "Spring Framework",
       "Java",
-      "Java Servlet",
-      "TypeScript",
-      "JavaScript",
-      "HTML",
+      "Spring Boot",
+      "Hibernate",
       "JUnit",
-      "Scrum"
+      "React.js",
+      "Redux",
+      "TypeScript",
+      "SQL"
     ],
     "order": 6
   },
@@ -218,74 +175,52 @@
     "id": "7",
     "company": "Workana",
     "position": {
-      "es": "Desarrollador Software Freelance",
-      "en": "Freelance Software Developer"
+      "es": "Desarrollador freelance",
+      "en": "Freelance developer"
     },
     "period": {
       "es": "09/2018 – 12/2018 3 meses",
       "en": "09/2018 – 12/2018 3 months"
     },
     "description": {
-      "es": "Desarrollo y mantenimiento de cualquier solicitud de software (web, escritorio o móvil) por parte del cliente.",
-      "en": "Development and maintenance of any software request (web, desktop or mobile) from the client."
+      "es": "Desarrollo y mantenimiento de aplicaciones web, de escritorio y móviles para clientes directos.",
+      "en": "Development and maintenance of web, desktop and mobile applications for direct clients."
     },
     "technologies": [
-      "MySQL",
-      "angular",
-      "JSON",
-      "ASP.NET",
-      "SQL",
-      "MongoDB",
-      "Node.js",
-      "Java EE",
-      "React.js",
       "C#",
-      "Hibernate",
-      "Xamarin",
-      "Spring Boot",
-      "Servicios web de RESTful",
-      "Git",
-      "Maven",
-      "Spring Framework",
-      "Spring MVC",
-      "jQuery",
+      "ASP.NET",
       "Java",
-      "Java Servlet",
-      "TypeScript",
-      "JavaScript",
-      "HTML"
+      "Node.js",
+      "React.js",
+      "Angular",
+      "MySQL",
+      "MongoDB"
     ],
     "order": 7
   },
   {
     "id": "8",
-    "company": "Grupo Oesia",
+    "company": "Grupo Oesía",
     "position": {
-      "es": "Desarrollador Java de Software",
-      "en": "Java Software Developer"
+      "es": "Desarrollador Java",
+      "en": "Java developer"
     },
     "period": {
       "es": "04/2018 – 06/2018 2 meses",
       "en": "04/2018 – 06/2018 2 months"
     },
     "description": {
-      "es": "Trabajando en framework basado en Java con tecnologías como Java EE, Java SWT, Spring Boot, JUnit, Mockito, Docker e ImDB (db2).",
-      "en": "Working in Java-based framework with technologies such as Java EE, Java SWT, Spring Boot, JUnit, Mockito, Docker and ImDB (db2)."
+      "es": "Trabajo sobre un framework propio basado en Java, con Java EE, SWT, Spring Boot y DB2, probado con JUnit y Mockito.",
+      "en": "Work on an in-house Java-based framework with Java EE, SWT, Spring Boot and DB2, tested with JUnit and Mockito."
     },
     "technologies": [
-      "SQL",
-      "Mockito",
-      "Docker",
-      "Java EE",
-      "DB2",
-      "Spring Boot",
-      "TDD",
-      "Maven",
-      "Spring Framework",
-      "Spring MVC",
       "Java",
-      "HTML",
-      "Scrum"
+      "Java EE",
+      "Spring Boot",
+      "DB2",
+      "Docker",
+      "JUnit",
+      "Mockito"
     ],
     "order": 8
   }

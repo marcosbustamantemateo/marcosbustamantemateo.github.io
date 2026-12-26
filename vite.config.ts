@@ -1,65 +1,81 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react-swc";
-import path from "path";
-import { componentTagger } from "lovable-tagger";
+import path from "node:path";
+import { createServer, defineConfig, type Plugin, type ViteDevServer } from "vite";
+import react from "@vitejs/plugin-react";
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  server: {
-    host: "::",
-    port: 8080,
-  },
-  plugins: [react(), mode === "development" && componentTagger()].filter(
-    Boolean
-  ),
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
+const root = import.meta.dirname;
+const alias = { "@": path.resolve(root, "src") };
+
+/**
+ * El panel sí necesita estilos en línea (Radix) y Firebase Auth,
+ * por eso tiene una política distinta a la de la web pública (src/site/head.tsx).
+ */
+const ADMIN_CSP = [
+  "default-src 'none'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
+  "img-src 'self' data: https:",
+  "connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com",
+  "form-action 'self'",
+  "base-uri 'none'",
+].join("; ");
+
+/** Genera el HTML de las páginas públicas con React, tanto en desarrollo como en el build. */
+function prerender(): Plugin {
+  let server: ViteDevServer | undefined;
+  let dev = false;
+
+  return {
+    name: "prerender",
+    configureServer(devServer) {
+      server = devServer;
+      dev = true;
+      devServer.watcher.on("change", (file) => {
+        if (/src\/(site|data)\/.*\.(tsx?|json)$/.test(file)) devServer.ws.send({ type: "full-reload" });
+      });
     },
-  },
+    async buildStart() {
+      if (server) return;
+      server = await createServer({
+        configFile: false,
+        root,
+        resolve: { alias },
+        appType: "custom",
+        server: { middlewareMode: true, hmr: false, ws: false, watch: null },
+        optimizeDeps: { noDiscovery: true },
+        logLevel: "error",
+      });
+    },
+    transformIndexHtml: {
+      order: "pre",
+      async handler(html) {
+        if (html.includes("<!--admin-csp-->")) {
+          return html.replace(
+            "<!--admin-csp-->",
+            dev ? "" : `<meta http-equiv="Content-Security-Policy" content="${ADMIN_CSP}" />`,
+          );
+        }
+        const id = html.match(/<!--body:([\w:]+)-->/)?.[1];
+        if (!id || !server) return html;
+        const { render } = await server.ssrLoadModule("/src/site/render.tsx");
+        const page = render(id, dev);
+        return html.replace(`<!--head:${id}-->`, () => page.head).replace(`<!--body:${id}-->`, () => page.body);
+      },
+    },
+    async closeBundle() {
+      if (!dev) await server?.close();
+    },
+  };
+}
+
+export default defineConfig({
+  plugins: [react(), prerender()],
+  resolve: { alias },
+  server: { port: 8080 },
   build: {
-    // Enable CSS code splitting for better caching
-    cssCodeSplit: true,
-    // Optimize chunk size
+    modulePreload: { polyfill: false },
     rollupOptions: {
-      output: {
-        manualChunks: {
-          // Separate vendor chunks for better caching
-          "react-vendor": ["react", "react-dom", "react-router-dom"],
-          "ui-vendor": [
-            "@radix-ui/react-accordion",
-            "@radix-ui/react-dialog",
-            "@radix-ui/react-dropdown-menu",
-          ],
-          "firebase-vendor": [
-            "firebase/app",
-            "firebase/firestore",
-            "firebase/analytics",
-          ],
-        },
-        // Optimize asset file names for better caching
-        assetFileNames: (assetInfo) => {
-          const info = assetInfo.name.split(".");
-          const ext = info[info.length - 1];
-          if (/png|jpe?g|svg|gif|tiff|bmp|ico/i.test(ext)) {
-            return `assets/images/[name]-[hash][extname]`;
-          } else if (/woff|woff2|eot|ttf|otf/i.test(ext)) {
-            return `assets/fonts/[name]-[hash][extname]`;
-          }
-          return `assets/[name]-[hash][extname]`;
-        },
-        chunkFileNames: "assets/js/[name]-[hash].js",
-        entryFileNames: "assets/js/[name]-[hash].js",
-      },
+      input: ["index.html", "en/index.html", "privacidad/index.html", "en/privacy/index.html", "404.html", "admin/index.html"],
     },
-    // Minify for production
-    minify: "terser",
-    terserOptions: {
-      compress: {
-        drop_console: mode === "production",
-      },
-    },
-    // Set chunk size warning limit
-    chunkSizeWarningLimit: 1000,
   },
-}));
+});

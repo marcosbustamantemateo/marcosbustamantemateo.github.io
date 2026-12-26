@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -159,7 +157,7 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: "Inter", sans-serif;
+    font-family: system-ui, sans-serif;
   }
 
   /* Custom scrollbar for dark theme */
@@ -212,7 +210,7 @@
 
   /* Terminal font */
   .font-mono-terminal {
-    font-family: "JetBrains Mono", monospace;
+    font-family: ui-monospace, monospace;
   }
 
   /* Glass morphism */
@@ -251,67 +249,4 @@
   body {
     @apply bg-background text-foreground;
   }
-
-  /* Hide scrollbar */
-  html {
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE and Edge */
-  }
-
-  html::-webkit-scrollbar {
-    display: none; /* Chrome, Safari, Opera */
-  }
-
-  /* Scroll snap with smooth transition - ONLY for main page, not admin */
-  html:not(.no-scroll-snap) {
-    scroll-snap-type: y mandatory;
-    scroll-behavior: smooth;
-    scroll-padding-top: 0;
-  }
-
-  html:not(.no-scroll-snap) section {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  /* Disable scroll snap for admin pages */
-  html.no-scroll-snap {
-    scroll-snap-type: none;
-    scroll-behavior: auto;
-  }
-
-  html.no-scroll-snap section {
-    scroll-snap-align: none;
-    scroll-snap-stop: normal;
-  }
-
-  /* Smoother scroll for webkit browsers */
-  @supports (-webkit-overflow-scrolling: touch) {
-    html {
-      -webkit-overflow-scrolling: touch;
-    }
-  }
-}
-
-/* Ocultar badge de reCAPTCHA v3 (usamos texto legal en el formulario) */
-.grecaptcha-badge {
-  display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-
-/* Estilo del texto legal mostrado en el formulario */
-.recaptcha-note {
-  color: rgba(107, 114, 128, 1); /* tailwind text-muted-foreground */
-  margin-top: 0.25rem;
-  margin-bottom: 0.5rem;
-  line-height: 1.25rem;
-}
-.recaptcha-note a {
-  color: inherit;
-  text-decoration: underline;
-}
-.recaptcha-note a:hover {
-  text-decoration: none;
 }

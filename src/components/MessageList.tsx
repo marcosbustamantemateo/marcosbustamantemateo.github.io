@@ -61,9 +61,9 @@ export const MessageList = () => {
     }
   };
 
-  const formatDate = (timestamp: any) => {
+  const formatDate = (timestamp: Message["createdAt"] | undefined) => {
     if (!timestamp) return "N/A";
-    const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+    const date = timestamp.toDate();
     return new Intl.DateTimeFormat("es-ES", {
       dateStyle: "short",
       timeStyle: "short",

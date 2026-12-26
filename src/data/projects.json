@@ -4,57 +4,73 @@
     "title": "Royal Chicken BBQ",
     "titleEn": "Royal Chicken BBQ",
     "description": {
-      "es": "Sitio web para restaurante de comida rápida especializado en pollo BBQ. Incluye menú interactivo, sistema de pedidos y diseño responsive.",
-      "en": "Website for fast food restaurant specializing in BBQ chicken. Includes interactive menu, ordering system and responsive design."
+      "es": "Web de un asador de Sevilla. La carta se filtra por categorías y el pedido sale con una llamada desde el móvil.",
+      "en": "Website for a grill restaurant in Seville. The menu filters by category and customers order with one tap to call."
     },
     "imageUrl": "https://www.marcosbustamantemateo.com/images/projects/royal-chicke-bbq.png",
     "type": "web",
-    "technologies": ["React", "Typescript", "Tailwind CSS"],
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
     "link": "https://royal-chicken-bbq.netlify.app/",
     "comingSoon": false,
     "order": 1
   },
   {
     "id": "2",
-    "title": "Oscar HellBoy - Boxeador Profesional",
-    "titleEn": "Oscar HellBoy - Professional Boxer",
+    "title": "Oscar Hellboy",
+    "titleEn": "Oscar Hellboy",
     "description": {
-      "es": "Página web personal para boxeador profesional con portfolio de peleas, estadísticas y galería de fotos.",
-      "en": "Personal website for professional boxer with fight portfolio, statistics and photo gallery."
+      "es": "Web de un boxeador profesional de Dos Hermanas. Cuenta su trayectoria y abre un contacto directo por WhatsApp.",
+      "en": "Website for a professional boxer based near Seville. It tells his story and puts visitors in touch over WhatsApp."
     },
     "imageUrl": "https://www.marcosbustamantemateo.com/images/projects/oscar-hellboy.png",
     "type": "web",
-    "technologies": ["React", "Vite", "CSS"],
+    "technologies": [
+      "React",
+      "Vite",
+      "CSS"
+    ],
     "link": "https://oscar-hellboy.netlify.app/",
     "comingSoon": false,
     "order": 2
   },
   {
     "id": "3",
-    "title": "Meme Generator",
-    "titleEn": "Meme Generator",
+    "title": "Generador de memes",
+    "titleEn": "Meme generator",
     "description": {
-      "es": "Aplicación web para crear memes personalizados con texto y imágenes. Usa Canvas API para edición en tiempo real.",
-      "en": "Web application to create custom memes with text and images. Uses Canvas API for real-time editing."
+      "es": "Elige una plantilla, escribe tu texto y descarga el meme. La imagen se compone en el navegador con Canvas.",
+      "en": "Pick a template, add your text and download the meme. The image is composed in the browser with Canvas."
     },
     "imageUrl": "https://www.marcosbustamantemateo.com/images/projects/meme-generator.png",
     "type": "web",
-    "technologies": ["React", "Canvas API", "Javscript"],
+    "technologies": [
+      "React",
+      "Canvas API",
+      "JavaScript"
+    ],
     "link": "https://mbm-meme-generator.netlify.app/",
     "comingSoon": false,
     "order": 3
   },
   {
     "id": "4",
-    "title": "Reportes COVID-19",
-    "titleEn": "COVID-19 Reports",
+    "title": "Mapa de COVID-19",
+    "titleEn": "COVID-19 map",
     "description": {
-      "es": "Dashboard interactivo con estadísticas y gráficos en tiempo real sobre casos de COVID-19 a nivel mundial.",
-      "en": "Interactive dashboard with real-time statistics and charts on COVID-19 cases worldwide."
+      "es": "Mapa mundial con los casos registrados en cada país y un comparador entre países.",
+      "en": "World map of recorded cases in each country, with a tool to compare countries."
     },
     "imageUrl": "https://www.marcosbustamantemateo.com/images/projects/covid-19-reports.png",
     "type": "web",
-    "technologies": ["React", "Gatsby"],
+    "technologies": [
+      "React",
+      "Gatsby",
+      "Leaflet"
+    ],
     "link": "https://covid-19-dd7e1.web.app/",
     "comingSoon": false,
     "order": 4

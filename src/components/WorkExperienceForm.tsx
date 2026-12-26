@@ -1,7 +1,5 @@
-import { useState, FormEvent, useEffect } from "react";
+import { useState, FormEvent } from "react";
 import {
-  collection,
-  addDoc,
   doc,
   serverTimestamp,
   setDoc,
@@ -39,16 +37,6 @@ export default function WorkExperienceForm({
   // Parse existing period if editing
   const parsedPeriodEs = experience?.period.es
     ? parsePeriod(experience.period.es)
-    : {
-        startMonth: "01",
-        startYear: new Date().getFullYear().toString(),
-        endMonth: "",
-        endYear: "",
-        isPresent: true,
-      };
-
-  const parsedPeriodEn = experience?.period.en
-    ? parsePeriod(experience.period.en)
     : {
         startMonth: "01",
         startYear: new Date().getFullYear().toString(),

@@ -3,34 +3,37 @@
     "id": "1",
     "institution": "Everis Center Sevilla",
     "degree": {
-      "es": "Boot Camp Angular 6",
-      "en": "Angular 6 Boot Camp"
+      "es": "Bootcamp de Angular",
+      "en": "Angular bootcamp"
     },
     "period": {
       "es": "10/2018 – 10/2018 2 semanas",
       "en": "10/2018 – 10/2018 2 weeks"
     },
     "description": {
-      "es": "Aprendizaje y prácticas sobre Angular durante una semana.",
-      "en": "Learning and practice on Angular for one week."
+      "es": "Formación intensiva y prácticas con Angular 6.",
+      "en": "Intensive training and practice with Angular 6."
     },
-    "technologies": ["ASP.NET", "angular", "JavaScript", "TypeScript"],
+    "technologies": [
+      "Angular",
+      "TypeScript"
+    ],
     "order": 1
   },
   {
     "id": "2",
     "institution": "Everis Center Sevilla",
     "degree": {
-      "es": "Boot Camp .NET",
-      "en": ".NET Boot Camp"
+      "es": "Bootcamp de .NET",
+      "en": ".NET bootcamp"
     },
     "period": {
       "es": "07/2018 – 07/2018 2 semanas",
       "en": "07/2018 – 07/2018 2 weeks"
     },
     "description": {
-      "es": "Aprendizaje y prácticas sobre el entorno .NET con C # durante dos semanas. Trabajando con tecnologías como SQL Server, ADO.NET, Entity Framework, Linq y ASP.NET.",
-      "en": "Learning and practice on .NET environment with C# for two weeks. Working with technologies like SQL Server, ADO.NET, Entity Framework, Linq and ASP.NET."
+      "es": "Dos semanas de prácticas con C#, ASP.NET, Entity Framework, LINQ y SQL Server.",
+      "en": "Two weeks of practice with C#, ASP.NET, Entity Framework, LINQ and SQL Server."
     },
     "technologies": [
       "ASP.NET",
@@ -44,38 +47,25 @@
     "id": "3",
     "institution": "Centro Educativo Altair",
     "degree": {
-      "es": "Formación Profesional Superior",
-      "en": "Higher Vocational Training"
+      "es": "Formación Profesional de Grado Superior",
+      "en": "Higher vocational training"
     },
     "period": {
       "es": "09/2016 – 04/2018 1 año y 7 meses",
       "en": "09/2016 – 04/2018 1 year and 7 months"
     },
     "description": {
-      "es": "• Programación en Java, Node.js, Angular y .NET\n• Administración de bases de datos para SQL (Oracle, MySQL, SQLServer) y NoSQL (MongoDB)\n• Desarrollo de aplicaciones móviles en Android Studio\n• Sistemas Linux y administración de redes locales",
-      "en": "• Programming in Java, Node.js, Angular and .NET\n• Database administration for SQL (Oracle, MySQL, SQLServer) and NoSQL (MongoDB)\n• Development of mobile applications in Android Studio\n• Linux systems and local network administration"
+      "es": "Programación en Java, Node.js, Angular y .NET, bases de datos SQL y NoSQL, desarrollo para Android, sistemas Linux y redes locales.",
+      "en": "Programming in Java, Node.js, Angular and .NET, SQL and NoSQL databases, Android development, Linux systems and local networks."
     },
     "technologies": [
-      "jQuery",
       "Java",
-      "SQL",
-      "JSON",
-      "ASP.NET",
-      "Spring MVC",
-      "MongoDB",
-      "MySQL",
-      "angular",
-      "Java Servlet",
-      "JavaScript",
-      "windows form",
-      "HTML",
+      "C#",
       "Node.js",
-      "Spring Framework",
-      "NoSQL",
-      "Maven",
-      "Hibernate",
-      "Servicios web de RESTful",
-      "C#"
+      "Angular",
+      "SQL",
+      "MongoDB",
+      "Android"
     ],
     "order": 3
   }

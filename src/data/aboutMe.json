@@ -1,20 +1,20 @@
 {
   "name": "Marcos Bustamante",
   "title": {
-    "es": "Desarrollador de Software",
-    "en": "Software Developer"
+    "es": "Desarrollador senior .NET y full stack",
+    "en": "Senior .NET and full stack developer"
   },
   "subtitle": {
-    "es": "Especializado en .NET, C# y Soluciones Empresariales",
-    "en": "Specialized in .NET, C# and Enterprise Solutions"
+    "es": "Desarrollo el software con el que fábricas y empresas trabajan cada día.",
+    "en": "I build the software that factories and companies run on every day."
   },
   "description": {
-    "es": "Soy un experimentado desarrollador de software especializado en desarrollo web, así como aplicaciones de escritorio o móviles. Me distingo por la creación de código eficiente y fácil de mantener. Mi enfoque principal ha sido el ecosistema .NET con C#, trabajando en proyectos BFF, microservicios, GraphQL y liderando iniciativas MES/MOM para la transformación digital en la industria 4.0.",
-    "en": "I am an experienced software developer specialized in web development, as well as desktop and mobile applications. I excel at creating efficient and maintainable code. My main focus has been the .NET ecosystem with C#, working on BFF projects, microservices, GraphQL and leading MES/MOM initiatives for digital transformation in Industry 4.0."
+    "es": "Desde 2018 desarrollo software para empresas, sobre todo con .NET y C#. He trabajado en Fujitsu y Grupo Oesía, y pasé tres años en Ansotec con sistemas MES/MOM: el software que planifica, registra y traza lo que ocurre en una fábrica. Entré como desarrollador y acabé como responsable técnico del departamento.\n\nAhora soy desarrollador senior en Innovation Strategies, una empresa de Siemens. Trabajo con .NET, Python y JavaScript sobre Azure, y hablo directamente con los clientes para concretar requisitos y estimar plazos.",
+    "en": "I have been building business software since 2018, mostly with .NET and C#. I worked at Fujitsu and Grupo Oesía, then spent three years at Ansotec on MES/MOM systems: the software that schedules, records and traces what happens in a factory. I joined as a developer and left as the department's technical lead.\n\nToday I am a senior developer at Innovation Strategies, a Siemens company. I work with .NET, Python and JavaScript on Azure, and talk directly with clients to pin down requirements and estimate timelines."
   },
   "commitment": {
-    "es": "Mi compromiso con la excelencia técnica me permite superar retos empresariales y generar impacto positivo en cada proyecto.",
-    "en": "My commitment to technical excellence allows me to overcome business challenges and generate positive impact in every project."
+    "es": "Escribo código eficiente que el siguiente equipo pueda entender y mantener.",
+    "en": "I write efficient code that the next team can understand and maintain."
   },
   "location": {
     "es": "España",

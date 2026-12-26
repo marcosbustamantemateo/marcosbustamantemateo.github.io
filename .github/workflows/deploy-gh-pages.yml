@@ -1,57 +1,51 @@
-name: Build React and Deploy to GitHub Pages
+name: Build and deploy
 
 on:
   push:
-    branches:
-      - development
+    branches: [development]
+  pull_request:
+  workflow_dispatch:
+  # Publica cada noche los cambios hechos en el panel.
+  # GitHub solo lo ejecuta si development es la rama por defecto.
+  schedule:
+    - cron: "23 3 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-
+    permissions:
+      contents: write
+    env:
+      # Son identificadores públicos de Firebase, no secretos: acaban en el navegador.
+      VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+      VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+      VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+      VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
+      VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+      VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
     steps:
-      - name: Checkout development
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          ref: development
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run content:pull
+      - run: npm run check
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 18
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build React
-        env:
-          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
-          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
-          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
-          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
-          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
-          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
-          VITE_TELEGRAM_BOT_TOKEN: ${{ secrets.VITE_TELEGRAM_BOT_TOKEN }}
-          VITE_TELEGRAM_CHAT_ID: ${{ secrets.VITE_TELEGRAM_CHAT_ID }}
-          VITE_RECAPTCHA_SITE_KEY: ${{ secrets.VITE_RECAPTCHA_SITE_KEY }}
-        run: npm run build
-
-      - name: Add CNAME for custom domain
-        run: echo "www.marcosbustamantemateo.com" > dist/CNAME
-
-      - name: Deploy to master
+      - name: Publish dist to master
+        if: github.ref == 'refs/heads/development'
         run: |
-          git config --global user.name "github-actions"
-          git config --global user.email "github-actions@github.com"
-
-          git fetch origin
-          git checkout --orphan master
-          git rm -rf .
-
-          mv dist/* .
-          mv dist/.* . 2>/dev/null || true
-          rm -rf dist
-
-          git add .
-          git commit -m "Deploy production build"
-          git push -f origin master
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git checkout --orphan build
+          git --work-tree=dist add --all
+          git commit --quiet -m "Deploy ${GITHUB_SHA::7}"
+          git push --force origin HEAD:master
