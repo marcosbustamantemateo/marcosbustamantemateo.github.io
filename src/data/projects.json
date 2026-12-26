@@ -42,15 +42,15 @@
     "title": "Generador de memes",
     "titleEn": "Meme generator",
     "description": {
-      "es": "Galería de plantillas de meme con buscador, en español e inglés, sobre la API de Imgflip.",
-      "en": "Searchable gallery of meme templates in Spanish and English, built on the Imgflip API."
+      "es": "Elige una plantilla popular, escribe, arrastra los textos y descarga o comparte la imagen. Se compone en el navegador con Canvas, en español e inglés.",
+      "en": "Pick a popular template, write, drag the captions into place and download or share the image. Composed in the browser with Canvas, in Spanish and English."
     },
     "imageUrl": "https://www.marcosbustamantemateo.com/images/projects/meme-generator.png",
     "type": "web",
     "technologies": [
       "React",
-      "Imgflip API",
-      "JavaScript"
+      "TypeScript",
+      "Canvas"
     ],
     "link": "https://mbm-meme-generator.netlify.app/",
     "comingSoon": false,

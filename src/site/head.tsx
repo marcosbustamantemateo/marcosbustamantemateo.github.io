@@ -11,7 +11,7 @@ export const CSP = [
   "img-src 'self' data: https:",
   "connect-src 'self' https://firestore.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
   "manifest-src 'self'",
-  "form-action 'self' mailto:",
+  "form-action 'self'",
   "base-uri 'none'",
 ].join("; ");
 

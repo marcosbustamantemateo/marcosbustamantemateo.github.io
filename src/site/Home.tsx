@@ -163,7 +163,7 @@ export function Home({ lang }: { lang: Lang }) {
               <li><a href={GITHUB} target="_blank" rel="me noopener" data-track="contact_click" data-track-id="github">GitHub</a></li>
             </ul>
           </div>
-          <form id="contact-form" action={`mailto:${EMAIL}`} method="post" encType="text/plain" data-email={EMAIL} data-messages={JSON.stringify(t.messages)}>
+          <form id="contact-form" data-email={EMAIL} data-messages={JSON.stringify(t.messages)}>
             <div className="field">
               <label htmlFor="name">{t.form.name}</label>
               <input id="name" name="name" type="text" autoComplete="name" required minLength={2} maxLength={100} aria-describedby="name-error" />
@@ -184,7 +184,8 @@ export function Home({ lang }: { lang: Lang }) {
               <label htmlFor="website">{t.form.trap}</label>
               <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
             </div>
-            <button className="button" type="submit">{t.form.submit}</button>
+            {/* Lo activa src/client/contact.ts: sin JavaScript, el contacto es el email de al lado. */}
+            <button className="button" type="submit" disabled>{t.form.submit}</button>
             <p className="hint">{t.form.privacy} <a href={PATHS.privacy[lang]}>{t.form.privacyLink}</a></p>
             <p id="form-status" role="status" />
           </form>

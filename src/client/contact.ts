@@ -71,6 +71,7 @@ export function setupContactForm(form: HTMLFormElement, onSent: () => void) {
   };
 
   form.noValidate = true;
+  button.disabled = false;
   // Una vez marcado un error, se revisa mientras se escribe para que desaparezca al corregirlo.
   form.addEventListener("input", (event) => {
     const { name } = event.target as HTMLInputElement;
