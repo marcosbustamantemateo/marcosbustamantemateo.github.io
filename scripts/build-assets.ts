@@ -18,7 +18,7 @@ const server = await createServer({
   optimizeDeps: { noDiscovery: true },
   logLevel: "error",
 });
-const { cvBody, cvStyle, ogText } = await server.ssrLoadModule("/src/site/Cv.tsx");
+const { cvBody, ogText } = await server.ssrLoadModule("/src/site/Cv.tsx");
 const { markSvg, tinySvg } = await server.ssrLoadModule("/src/site/Logo.tsx");
 
 const font = readFileSync(path.join(root, "public/fonts/archivo.woff2")).toString("base64");
@@ -50,11 +50,34 @@ async function factoryPicture() {
   return picture;
 }
 const factory = await factoryPicture();
+
+/** El CV se genera sin servidor: los iconos y los logotipos van dentro. */
+const cvStyle = readFileSync(path.join(root, "src/site/cv.css"), "utf8");
+const icons = readFileSync(publicFile("images/tech.svg"), "utf8").replace("<svg ", '<svg style="display:none" ');
+const embed = (body: string) => icons + body
+  .replaceAll("/images/tech.svg#", "#")
+  .replace(/src="(\/images\/[^"]+\.webp)"/g, (_, src: string) => `src="data:image/webp;base64,${readFileSync(publicFile(src)).toString("base64")}"`)
+  .replace('src="factory"', `src="${factorySmall}"`);
+await page.setContent(`<img src="${factory}">`);
+const factorySmall = await page.evaluate(async () => {
+  const image = document.querySelector("img")!, canvas = document.createElement("canvas");
+  await image.decode();
+  canvas.width = 1500; canvas.height = Math.round((1500 * image.naturalHeight) / image.naturalWidth);
+  const ctx = canvas.getContext("2d")!;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL();
+});
 const badge = readFileSync(publicFile("images/logo.svg"), "utf8");
 
 for (const lang of ["es", "en"]) {
-  await show(html(cvStyle, cvBody(lang), "CV Marcos Bustamante", lang));
-  await page.pdf({ path: publicFile(`cv/marcos-bustamante-cv-${lang}.pdf`), preferCSSPageSize: true, tagged: true });
+  await show(html(cvStyle, embed(cvBody(lang)), "CV Marcos Bustamante", lang));
+  // Cada hoja es una página cerrada: si el contenido crece y no cabe, mejor enterarse aquí.
+  const spare = await page.evaluate(() => [...document.querySelectorAll(".page")].map((p) =>
+    Math.round(p.getBoundingClientRect().bottom - Math.max(...[...p.querySelectorAll("[data-end]")].map((e) => e.getBoundingClientRect().bottom)))));
+  console.log(`CV ${lang}: sobran ${spare.join(" y ")} px`);
+  if (spare.some((s) => s < 0)) throw new Error(`El CV en ${lang} no cabe en sus páginas.`);
+  await page.pdf({ path: publicFile(`cv/marcos-bustamante-cv-${lang}.pdf`), preferCSSPageSize: true, printBackground: true, tagged: true });
 
   const { name, title } = ogText(lang);
   await page.setViewportSize({ width: 1200, height: 630 });

@@ -1,70 +1,20 @@
-import { Briefcase, Building2, ChevronDown, CodeXml, Factory, Flag, GraduationCap, Laptop, Star, type LucideIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import { Briefcase, ChevronDown, CodeXml, Flag, GraduationCap, Star, type LucideIcon } from "lucide-react";
 import type { Copy } from "./copy";
 import type { Lang } from "./config";
-import { content, type Employer } from "./content";
-import { BrandIcon, TechList } from "./icons";
-import { currentMonth, formatPeriod, parsePeriod, type Period } from "./period";
+import { careerPlan } from "./career";
+import type { Employer } from "./content";
+import { TechList } from "./icons";
+import { formatPeriod } from "./period";
 
 const HEIGHT = 40;
-
-/** Logotipo o dibujo de cada sitio, por el comienzo de su nombre. */
-const LOGOS: [string, ReactNode][] = [
-  ["Siemens", <BrandIcon key="s" id="siemens" />],
-  ["Ansotec", <Factory key="a" />],
-  ["Upwork", <BrandIcon key="u" id="upwork" />],
-  ["Fujitsu", <BrandIcon key="f" id="fujitsu" />],
-  ["Workana", <Laptop key="w" />],
-  ["Grupo Oesía", <Building2 key="o" />],
-];
-
-interface Row {
-  id: string;
-  name: string;
-  dates: Period;
-  kind: "now" | "work" | "study";
-  logo: ReactNode;
-  /** Del más antiguo al más reciente: cada uno sube un escalón. */
-  steps: { id: string; title: string; dates: Period; text: string; tech?: string[] }[];
-  tech: string[];
-}
-
-function studies(lang: Lang): Row[] {
-  const places = [...new Set(content.education.map((e) => e.institution))];
-  return places.map((name) => {
-    const courses = content.education
-      .filter((e) => e.institution === name)
-      .map((e) => ({ id: e.id, title: e.degree[lang], dates: parsePeriod(e.period.es), text: e.description[lang], tech: e.technologies }))
-      .sort((a, b) => a.dates.start - b.dates.start);
-    const last = courses[courses.length - 1].dates;
-    return {
-      id: `centro-${courses[0].id}`, name, kind: "study", logo: <GraduationCap />, steps: courses,
-      dates: { start: courses[0].dates.start, end: last.end }, tech: courses.flatMap((c) => c.tech),
-    };
-  });
-}
 
 /**
  * La carrera como el tablero de planificación de un MES: una línea por empresa sobre un eje de años.
  * Al bajar la página pasa el tiempo; al subir, retrocede (src/client/career.ts). Cada fila se abre.
  */
 export function CareerBoard({ employers, lang, t }: { employers: Employer[]; lang: Lang; t: Copy }) {
-  const rows: Row[] = [
-    ...employers.map((e): Row => ({
-      id: e.id, name: e.formerly ? `${e.company} (${t.formerly} ${e.formerly})` : e.company, dates: e.dates, kind: e.dates.end === null ? "now" : "work",
-      logo: LOGOS.find(([start]) => e.company.startsWith(start))?.[1] ?? <Briefcase />,
-      steps: [...e.roles].reverse().map((r) => ({ id: r.id, title: r.position[lang], dates: r.dates, text: r.description[lang] })),
-      tech: e.roles.flatMap((r) => r.technologies),
-    })),
-    ...studies(lang),
-  ];
-  const now = currentMonth();
-  const firstYear = Math.floor(Math.min(...rows.map((r) => r.dates.start)) / 12);
-  const lastYear = Math.floor(now / 12);
-  const axisStart = firstYear * 12;
-  const span = (lastYear + 1) * 12 - axisStart;
-  const x = (month: number) => `${(((month - axisStart) / span) * 100).toFixed(2)}%`;
-  const years = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i);
+  const { rows, years, axisStart, x, barEnd } = careerPlan(employers, lang, t);
+  const firstYear = years[0], lastYear = years[years.length - 1];
   const grid = years.map((year) => <line key={year} className="board-grid" x1={x(year * 12)} x2={x(year * 12)} y1="0" y2="100%" />);
 
   return (
@@ -96,11 +46,8 @@ export function CareerBoard({ employers, lang, t }: { employers: Employer[]; lan
                     <svg width="100%" height={HEIGHT}>{r ? <use href="#board-grid" /> : <g id="board-grid">{grid}</g>}</svg>
                     <svg className="row-bars" width="100%" height={HEIGHT}>
                       {row.steps.map((step, i) => {
-                        // Los puestos se solapan un mes en los datos: cada uno acaba donde empieza el siguiente.
-                        const next = row.kind === "study" ? undefined : row.steps[i + 1]?.dates.start;
-                        const end = next ?? (step.dates.end === null ? now + 1 : Math.max(step.dates.end, step.dates.start + 1));
                         const height = row.kind === "study" ? 100 : (100 * (i + 1)) / row.steps.length;
-                        return <rect key={step.id} x={x(step.dates.start)} width={x(axisStart + end - step.dates.start)} y={`${100 - height}%`} height={`${height}%`} />;
+                        return <rect key={step.id} x={x(step.dates.start)} width={x(axisStart + barEnd(row, i) - step.dates.start)} y={`${100 - height}%`} height={`${height}%`} />;
                       })}
                     </svg>
                   </span>

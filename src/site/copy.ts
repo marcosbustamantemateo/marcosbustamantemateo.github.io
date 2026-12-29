@@ -108,6 +108,7 @@ const es = {
   testimonialsTitle: "Referencias",
   educationTitle: "Formación",
   stackCvTitle: "Tecnologías",
+  cvPage: { clients: "Clientes industriales, con Ansotec", earlier: "Experiencia anterior", more: "Proyectos y simuladores interactivos, en la web" },
   contactTitle: "Hablemos de tu proyecto",
   copyEmail: "Copiar el email",
   form: {
@@ -266,6 +267,7 @@ const en: typeof es = {
   testimonialsTitle: "References",
   educationTitle: "Education",
   stackCvTitle: "Technologies",
+  cvPage: { clients: "Industrial clients, at Ansotec", earlier: "Earlier experience", more: "Projects and interactive simulators, on the website" },
   contactTitle: "Let's discuss your project",
   copyEmail: "Copy the email address",
   form: {

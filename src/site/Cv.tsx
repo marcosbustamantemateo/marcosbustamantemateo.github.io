@@ -1,74 +1,143 @@
+import { ArrowRight, BrainCircuit, Cloud, CodeXml, Cylinder, Droplets, Factory, Globe, GraduationCap, Handshake, Linkedin, Mail, MapPin, Rocket, Sprout, type LucideIcon } from "lucide-react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { careerPlan, type Row } from "./career";
 import { EMAIL, GITHUB, LINKEDIN, SITE_URL, type Lang } from "./config";
 import { content, groupByEmployer } from "./content";
 import { copy } from "./copy";
-import { formatPeriod, parsePeriod } from "./period";
+import { BrandIcon, CATEGORY_ICONS, TechList } from "./icons";
+import { LogoMark } from "./Logo";
+import { formatPeriod } from "./period";
 
 const bare = (url: string) => url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
+const FOCUS_ICONS: Record<string, LucideIcon> = { industry: Factory, cloud: Cloud, ai: BrainCircuit, clients: Handshake };
+const CLIENT_ICONS: Record<string, LucideIcon> = { oil: Droplets, plastic: Cylinder, field: Sprout };
 
+/** Un puesto o una empresa, con los ascensos del más reciente al más antiguo. */
+function Job({ row, lang }: { row: Row; lang: Lang }) {
+  const [name, formerly] = row.name.split(" (");
+  return (
+    <section className={`job is-${row.kind}`}>
+      <header>
+        <span className="logo">{row.logo}</span>
+        <h3>{name}{formerly && <small> ({formerly}</small>}</h3>
+        <p className="dates">{formatPeriod(row.dates, lang)}</p>
+      </header>
+      <div>
+        {[...row.steps].reverse().map((step) => (
+          <div key={step.id} className="role">
+            <h4>{step.title}{row.steps.length > 1 && <span className="dates">{formatPeriod(step.dates, lang)}</span>}</h4>
+            <p>{step.text}</p>
+          </div>
+        ))}
+        <TechList names={row.tech} />
+      </div>
+    </section>
+  );
+}
+
+/** El CV en dos hojas A4, con los mismos datos, colores e iconos que la web. El estilo está en cv.css. */
 function Cv({ lang }: { lang: Lang }) {
-  const t = copy[lang];
-  const { about } = content;
+  const t = copy[lang], { about } = content;
+  const { rows, years, axisStart, x, barEnd } = careerPlan(groupByEmployer(content.work), lang, t);
+  const jobs = rows.filter((r) => r.kind !== "study"), studies = rows.filter((r) => r.kind === "study");
+  const home = `${SITE_URL}/${lang === "es" ? "" : `${lang}/`}`;
+  const [first, ...last] = about.name.split(" ");
   return (
     <>
-      <header>
-        <h1>{about.name}</h1>
-        <p className="role">{about.title[lang]}</p>
-        <p>
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a> <a href={SITE_URL}>{bare(SITE_URL)}</a>{" "}
-          <a href={LINKEDIN}>{bare(LINKEDIN)}</a> <a href={GITHUB}>{bare(GITHUB)}</a> <span>{about.location[lang]}</span>
-        </p>
-      </header>
-      {about.description[lang].split("\n\n").map((p) => <p key={p} className="intro">{p}</p>)}
-      <h2>{t.experienceTitle}</h2>
-      {groupByEmployer(content.work).map((employer) => (
-        <section key={employer.id}>
-          <h3>{employer.company}{employer.formerly && ` (${t.formerly} ${employer.formerly})`}</h3>
-          {employer.roles.map((role) => (
-            <div key={role.id} className="job">
-              <h4>{role.position[lang]}<span>{formatPeriod(role.dates, lang)}</span></h4>
-              <p>{role.description[lang]}</p>
-            </div>
-          ))}
-          <p className="tech">{[...new Set(employer.roles.flatMap((r) => r.technologies))].join(", ")}</p>
+      <div className="page">
+        <header className="hero">
+          <h1>{first} <br />{last.join(" ")}</h1>
+          <p className="title">{about.title[lang]}</p>
+          <ul className="contact">
+            <li><a href={`mailto:${EMAIL}`}><Mail />{EMAIL}</a></li>
+            <li><a href={home}><Globe />{bare(SITE_URL)}</a></li>
+            <li><a href={LINKEDIN}><Linkedin />{bare(LINKEDIN)}</a></li>
+            <li><a href={GITHUB}><BrandIcon id="github" />{bare(GITHUB)}</a></li>
+          </ul>
+          <img className="factory" src="factory" alt="" />
+          <a className="mark" href={home} aria-label={bare(SITE_URL)}><LogoMark /></a>
+        </header>
+        <div className="tape" />
+        <ul className="focus">
+          {about.focus.map((f) => {
+            const Icon = FOCUS_ICONS[f.icon];
+            return <li key={f.icon}><Icon /><h3>{f.title[lang]}</h3><p>{f.text[lang]}</p></li>;
+          })}
+        </ul>
+        <section className="ink">
+          <div className="ink-head">
+            <h2>{t.experienceTitle}</h2>
+            <ul className="facts">
+              <li><Rocket /><b>{content.heroStats.displayFormat.experience}</b> {t.facts.experience}</li>
+              <li><MapPin /><b>{about.location[lang]}</b></li>
+            </ul>
+          </div>
+          <div className="board" aria-hidden="true">
+            <div className="axis">{years.map((year) => <span key={year}>{year}</span>)}</div>
+            {rows.map((row) => (
+              <div key={row.id} className={`line is-${row.kind}`}>
+                <span className="logo">{row.logo}</span><span className="name">{row.name.replace(/ \(.*/, "")}</span>
+                <svg width="100%" height="100%">
+                  {years.map((year) => <line key={year} x1={x(year * 12)} x2={x(year * 12)} y1="0" y2="100%" />)}
+                  {row.steps.map((step, i) => {
+                    const height = row.kind === "study" ? 100 : (100 * (i + 1)) / row.steps.length;
+                    return <rect key={step.id} x={x(step.dates.start)} width={x(axisStart + barEnd(row, i) - step.dates.start)} y={`${100 - height}%`} height={`${height}%`} />;
+                  })}
+                </svg>
+              </div>
+            ))}
+          </div>
         </section>
-      ))}
-      <h2>{t.stackCvTitle}</h2>
-      <dl>
-        <div><dt>{t.languages}</dt><dd>{content.languages.map((l) => l.name).join(", ")}</dd></div>
-        {content.technologies.map((c) => <div key={c.id}><dt>{c.label[lang]}</dt><dd>{c.technologies.join(", ")}</dd></div>)}
-      </dl>
-      <h2>{t.educationTitle}</h2>
-      {content.education.map((e) => (
-        <div key={e.id} className="job">
-          <h4>{e.degree[lang]}, {e.institution}<span>{formatPeriod(parsePeriod(e.period.es), lang)}</span></h4>
-          <p>{e.description[lang]}</p>
-        </div>
-      ))}
+        <div className="jobs" data-end>{jobs.slice(0, 2).map((row) => <Job key={row.id} row={row} lang={lang} />)}</div>
+      </div>
+
+      <div className="page">
+        <section className="ink">
+          <h2>{t.cvPage.clients}</h2>
+          <ul className="clients">
+            {content.clients.map((c) => {
+              const Icon = CLIENT_ICONS[c.icon];
+              return (
+                <li key={c.id} className={`is-${c.icon}`}>
+                  <span className="logo"><Icon /></span>
+                  <h3>{c.logo ? <img src={`/images/clients/${c.id}.webp`} alt={c.name} /> : c.name}</h3>
+                  <p>{c.place[lang]}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+        <h2>{t.cvPage.earlier}</h2>
+        <div className="jobs is-pair">{jobs.slice(2).map((row) => <Job key={row.id} row={row} lang={lang} />)}</div>
+        <h2>{t.stackCvTitle}</h2>
+        <dl className="stack">
+          {[{ id: "languages", label: t.languages, names: content.languages.map((l) => l.name) },
+            ...content.technologies.map((c) => ({ id: c.id, label: c.label[lang], names: c.technologies }))].map(({ id, label, names }) => {
+            const Icon = CATEGORY_ICONS[id] ?? CodeXml;
+            return <div key={id}><dt><Icon />{label}</dt><dd><TechList names={names} /></dd></div>;
+          })}
+        </dl>
+        <h2>{t.educationTitle}</h2>
+        <ul className="studies">
+          {studies.flatMap((row) => [...row.steps].reverse().map((step) => (
+            <li key={step.id}>
+              <GraduationCap /><h3>{step.title}</h3>
+              <p><b>{row.name}</b> <span className="dates">{formatPeriod(step.dates, lang)}</span></p>
+              <p>{step.text}</p>
+            </li>
+          )))}
+        </ul>
+        <footer data-end>
+          <p>{t.cvPage.more}</p>
+          <a className="button" href={`${home}#projects`}>{bare(SITE_URL)}<ArrowRight /></a>
+        </footer>
+        <div className="tape" />
+      </div>
     </>
   );
 }
 
-const STYLE = `
-  @page { size: A4; margin: 14mm 16mm; }
-  * { margin: 0; box-sizing: border-box; }
-  body { font: 400 9.6pt/1.45 Archivo; color: #16262f; }
-  h1 { font-size: 25pt; font-stretch: 125%; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
-  .role { font-size: 13pt; font-weight: 500; color: #45606d; margin: 1mm 0 2.5mm; }
-  header p:last-child { display: flex; flex-wrap: wrap; gap: 0 5mm; font-size: 9pt; }
-  a { color: #0a6286; text-decoration: none; }
-  .intro { margin-top: 3mm; }
-  h2 { font-size: 13pt; font-stretch: 125%; font-weight: 700; margin: 6mm 0 2mm; padding-top: 2.5mm; border-top: .3mm solid #9db1bb; break-after: avoid; }
-  h3 { font-size: 11pt; font-weight: 700; margin-top: 3.2mm; break-after: avoid; }
-  h4 { display: flex; justify-content: space-between; gap: 5mm; font-size: 9.6pt; font-weight: 600; }
-  h4 span { font-weight: 400; color: #45606d; white-space: nowrap; }
-  .job { break-inside: avoid; margin-top: 1.4mm; }
-  .tech { color: #45606d; font-size: 8.8pt; margin-top: 1mm; }
-  dl div { display: grid; grid-template-columns: 42mm 1fr; padding: .5mm 0; }
-  dt { font-weight: 600; }`;
-
 export const cvBody = (lang: Lang) => renderToStaticMarkup(<Cv lang={lang} />);
-export const cvStyle = STYLE;
 export const ogText = (lang: Lang) => ({
   name: content.about.name,
   title: content.about.title[lang],

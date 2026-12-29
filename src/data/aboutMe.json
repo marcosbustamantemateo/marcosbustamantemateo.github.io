@@ -8,10 +8,52 @@
     "es": "Software a medida para cualquier sistema, de una web a una fábrica entera.",
     "en": "Custom software for any system, from a website to an entire factory."
   },
-  "description": {
-    "es": "Desarrollador de software desde 2018, en todo tipo de sistemas y con especialidad en Industria 4.0. Tres años en Ansotec con sistemas MES/MOM, el software que planifica, registra y traza lo que ocurre en una fábrica: de desarrollador a responsable técnico del departamento. Arquitectura y desarrollo principal de Almazara Conectada 4.0, con la que poner en marcha una almazara pasó de unos dos meses a pocos días, a veces horas. La usan Grupo De Prado, Aceites de Oliva del Sur y la Cooperativa Santa Ana de Salar, entre otros. También sistemas para fabricantes de plástico por extrusión, como Plasgen y Tupersa.\n\nEn la actualidad, software de distinta índole en Siemens, sobre todo en la nube, y especialización en inteligencia artificial, con varios cursos y certificaciones de la propia empresa. Trato directo con los clientes, en español o en inglés, para concretar requisitos y estimar plazos.",
-    "en": "Software developer since 2018, across all kinds of systems and specialised in Industry 4.0. Three years at Ansotec on MES/MOM systems, the software that schedules, records and traces what happens in a factory: from developer to the department's technical lead. Architecture and main development of Almazara Conectada 4.0, which cut the time to set up an olive oil mill from about two months to a few days, sometimes hours. Its users include Grupo De Prado, Aceites de Oliva del Sur and the Santa Ana de Salar cooperative. Also systems for plastic extrusion manufacturers such as Plasgen and Tupersa.\n\nCurrently building software of many kinds at Siemens, mostly in the cloud, and specialising in artificial intelligence, with several of the company's own courses and certifications. Direct contact with clients, in Spanish or English, to pin down requirements and estimate timelines."
-  },
+  "focus": [
+    {
+      "icon": "industry",
+      "title": {
+        "es": "Industria 4.0",
+        "en": "Industry 4.0"
+      },
+      "text": {
+        "es": "MES/MOM para almazaras y extrusión de plástico. Arquitectura y desarrollo principal de Almazara Conectada 4.0, que redujo la puesta en marcha de unos dos meses a días, a veces horas.",
+        "en": "MES/MOM for olive oil mills and plastic extrusion. Architecture and main development of Almazara Conectada 4.0, which cut commissioning from about two months to days, sometimes hours."
+      }
+    },
+    {
+      "icon": "cloud",
+      "title": {
+        "es": "Nube y web",
+        "en": "Cloud and web"
+      },
+      "text": {
+        "es": "Aplicaciones, APIs y microservicios con C#, ASP.NET, React y Microsoft Azure, de los requisitos a la puesta en producción.",
+        "en": "Applications, APIs and microservices with C#, ASP.NET, React and Microsoft Azure, from requirements to go-live."
+      }
+    },
+    {
+      "icon": "ai",
+      "title": {
+        "es": "Inteligencia artificial",
+        "en": "Artificial intelligence"
+      },
+      "text": {
+        "es": "Especialización actual en Siemens, con varios cursos y certificaciones de la propia empresa.",
+        "en": "Current specialisation at Siemens, with several of the company's own courses and certifications."
+      }
+    },
+    {
+      "icon": "clients",
+      "title": {
+        "es": "Trato con clientes",
+        "en": "Working with clients"
+      },
+      "text": {
+        "es": "En español o en inglés, para concretar requisitos y estimar plazos. Experiencia al frente de un equipo técnico.",
+        "en": "In Spanish or English, to pin down requirements and estimate timelines. Experience leading a technical team."
+      }
+    }
+  ],
   "commitment": {
     "es": "Código eficiente que el siguiente equipo pueda entender y mantener.",
     "en": "Efficient code that the next team can understand and maintain."
