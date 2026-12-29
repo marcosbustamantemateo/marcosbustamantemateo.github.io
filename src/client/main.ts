@@ -1,6 +1,5 @@
 import { setupConsent, track } from "./analytics";
 import { setupCareer } from "./career";
-import { setupContactForm } from "./contact";
 import { setupFlow } from "./flow";
 import { setupMotion } from "./motion";
 import { setupPit } from "./pit";
@@ -13,7 +12,7 @@ setupConsent(byId("cookies")!, byId("cookies-change")!);
 
 const plant = find("[data-plant]");
 if (plant) void import("./factory").then(({ setupFactory }) => setupFactory(plant));
-/** Cada maqueta se carga cuando falta poco para verla. */
+/** Las maquetas y el formulario se cargan cuando falta poco para verlos. */
 function whenNear(el: HTMLElement | null, load: (el: HTMLElement) => void) {
   if (!el) return;
   const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); load(el); } }, { rootMargin: "120% 0px" });
@@ -29,8 +28,7 @@ const flow = find(".flow");
 if (flow) setupFlow(flow, byId<HTMLButtonElement>("flow-run")!);
 const pit = find(".pit");
 if (pit) setupPit(pit, find(".pit-filters")!);
-const form = byId<HTMLFormElement>("contact-form");
-if (form) setupContactForm(form, () => track("contact_form_sent"));
+whenNear(byId("contact-form"), (el) => void import("./contact").then(({ setupContactForm }) => setupContactForm(el as HTMLFormElement, () => track("contact_form_sent"))));
 
 document.addEventListener("click", (event) => {
   const link = (event.target as HTMLElement).closest<HTMLElement>("[data-track]");

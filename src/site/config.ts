@@ -19,4 +19,4 @@ export const CV_FILES = {
  * Dirección del script de Google que recibe el formulario (termina en /exec). Es pública: no es una clave.
  * Vacía, la web prepara el correo para que lo envíe quien escribe. Cómo instalarlo: google-apps-script/README.md
  */
-export const LEADS_URL: string = "";
+export const LEADS_URL: string = "https://script.google.com/macros/s/AKfycbzjy2FUHAgRImE3sY176JjKSPRuED4hOsK17RLZubUF-1MB3quYihaVav7h2MTUXsiBjA/exec";

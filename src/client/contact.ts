@@ -39,7 +39,6 @@ export function setupContactForm(form: HTMLFormElement, onSent: () => void) {
   const input = (name: string) => form.elements.namedItem(name) as HTMLInputElement | RadioNodeList;
   const text = (name: string) => (input(name) as { value: string }).value.trim();
   const read = (): Fields => ({ kind: text("kind"), name: text("name"), email: text("email"), message: text("message") });
-  const opened = Date.now();
 
   const focusable = (name: string) => (name === "kind" ? form.querySelector<HTMLInputElement>("[name=kind]")! : (input(name) as HTMLInputElement));
   const showErrors = (invalid: string[], only?: string) => {
@@ -95,7 +94,7 @@ export function setupContactForm(form: HTMLFormElement, onSent: () => void) {
     parcel.classList.add("is-closed");
     status.textContent = messages.sending;
     try {
-      await send(url, { ...fields, lang, website: text("website"), seconds: Math.round((Date.now() - opened) / 1000) });
+      await send(url, { ...fields, lang, website: text("website"), seconds: Math.round(performance.now() / 1000) });
       parcel.classList.add("is-sent");
       form.reset();
       status.textContent = messages.sent;
