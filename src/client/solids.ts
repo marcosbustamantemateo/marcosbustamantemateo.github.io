@@ -24,6 +24,8 @@ export class Scene {
   private view: Vec = [0, 0, 1];
   private sin = 0; private cos = 1; private sinP = 0; private cosP = 1;
   line = 1.5;
+  /** Transparencia de lo que se añada a partir de ahora. */
+  alpha = 1;
 
   constructor(readonly ctx: CanvasRenderingContext2D, private cam: Camera) {}
 
@@ -58,7 +60,9 @@ export class Scene {
   }
 
   add(min: Vec, max: Vec, draw: () => void) {
-    this.solids.push({ min, max, draw, behind: [], done: false });
+    const { ctx, alpha } = this;
+    if (alpha <= 0) return;
+    this.solids.push({ min, max, draw: alpha < 1 ? () => { ctx.globalAlpha = alpha; draw(); ctx.globalAlpha = 1; } : draw, behind: [], done: false });
   }
 
   /** Caja por sus esquinas. */
@@ -72,8 +76,8 @@ export class Scene {
     });
   }
 
-  /** Cilindro vertical con base en (x, y, z). */
-  cylinder(x: number, y: number, z: number, r: number, h: number, color: string) {
+  /** Cilindro vertical con base en (x, y, z). `front` dibuja encima, con el punto delantero de la base y el radio en píxeles. */
+  cylinder(x: number, y: number, z: number, r: number, h: number, color: string, front?: (px: number, py: number, radius: number, height: number) => void) {
     this.add([x - r, y - r, z], [x + r, y + r, z + h], () => {
       const { ctx } = this;
       const [bx, by] = this.at([x, y, z]), [, ty] = this.at([x, y, z + h]);
@@ -84,6 +88,7 @@ export class Scene {
       ctx.save(); ctx.clip(); ctx.fillStyle = shade(color, -0.3); ctx.fillRect(bx + rx * 0.35, ty - ry, rx, by - ty + ry * 2); ctx.restore();
       ctx.stroke();
       ctx.beginPath(); ctx.ellipse(bx, ty, rx, ry, 0, 0, Math.PI * 2); ctx.fillStyle = shade(color, 0.12); ctx.fill(); ctx.stroke();
+      front?.(bx, by + ry, rx, by - ty);
     });
   }
 

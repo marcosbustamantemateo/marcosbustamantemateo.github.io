@@ -1,0 +1,7 @@
+[
+  {"id": "de-prado", "name": "Grupo De Prado", "logo": [440, 85], "icon": "oil", "place": {"es": "Beja y Évora, Portugal", "en": "Beja and Évora, Portugal"}, "order": 1},
+  {"id": "aceites-del-sur", "name": "Aceites del Sur", "icon": "oil", "place": {"es": "Varias plantas", "en": "Several plants"}, "order": 2},
+  {"id": "plasgen", "name": "Plasgen", "logo": [355, 112], "icon": "plastic", "place": {"es": "Écija, Sevilla", "en": "Écija, Seville"}, "order": 3},
+  {"id": "tupersa", "name": "Tupersa", "logo": [150, 78], "icon": "plastic", "place": {"es": "Zaragoza", "en": "Zaragoza"}, "order": 4},
+  {"id": "los-gallombares", "name": "Los Gallombares", "logo": [422, 112], "icon": "field", "place": {"es": "Láchar, Granada", "en": "Láchar, Granada"}, "order": 5}
+]

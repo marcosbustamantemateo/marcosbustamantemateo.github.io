@@ -23,7 +23,7 @@ function Cv({ lang }: { lang: Lang }) {
       <h2>{t.experienceTitle}</h2>
       {groupByEmployer(content.work).map((employer) => (
         <section key={employer.id}>
-          <h3>{employer.company}</h3>
+          <h3>{employer.company}{employer.formerly && ` (${t.formerly} ${employer.formerly})`}</h3>
           {employer.roles.map((role) => (
             <div key={role.id} className="job">
               <h4>{role.position[lang]}<span>{formatPeriod(role.dates, lang)}</span></h4>

@@ -10,7 +10,7 @@ const HEIGHT = 40;
 
 /** Logotipo o dibujo de cada sitio, por el comienzo de su nombre. */
 const LOGOS: [string, ReactNode][] = [
-  ["Innovation Strategies", <BrandIcon key="s" id="siemens" />],
+  ["Siemens", <BrandIcon key="s" id="siemens" />],
   ["Ansotec", <Factory key="a" />],
   ["Upwork", <BrandIcon key="u" id="upwork" />],
   ["Fujitsu", <BrandIcon key="f" id="fujitsu" />],
@@ -51,7 +51,7 @@ function studies(lang: Lang): Row[] {
 export function CareerBoard({ employers, lang, t }: { employers: Employer[]; lang: Lang; t: Copy }) {
   const rows: Row[] = [
     ...employers.map((e): Row => ({
-      id: e.id, name: e.company, dates: e.dates, kind: e.dates.end === null ? "now" : "work",
+      id: e.id, name: e.formerly ? `${e.company} (${t.formerly} ${e.formerly})` : e.company, dates: e.dates, kind: e.dates.end === null ? "now" : "work",
       logo: LOGOS.find(([start]) => e.company.startsWith(start))?.[1] ?? <Briefcase />,
       steps: [...e.roles].reverse().map((r) => ({ id: r.id, title: r.position[lang], dates: r.dates, text: r.description[lang] })),
       tech: e.roles.flatMap((r) => r.technologies),

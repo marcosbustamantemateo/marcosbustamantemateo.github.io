@@ -34,7 +34,7 @@ function structuredData(lang: Lang) {
         description: t.metaDescription,
         email: `mailto:${EMAIL}`,
         address: { "@type": "PostalAddress", addressCountry: "ES" },
-        worksFor: { "@type": "Organization", name: "Innovation Strategies" },
+        worksFor: { "@type": "Organization", name: "Siemens" },
         knowsAbout: [
           "MES", "MOM", "Industry 4.0",
           ...content.languages.map((l) => l.name),

@@ -61,8 +61,8 @@ for (const lang of ["es", "en"]) {
   await show(html(
     `body { margin: 0; position: relative; height: 630px; overflow: hidden; background: #ffc21a; color: #171437; font-family: Archivo }
      h1 { position: absolute; margin: 0; left: 64px; top: 52px; font-size: 118px; font-stretch: 125%; font-weight: 800; letter-spacing: -.05em; line-height: .88 }
-     h2 { position: absolute; left: 70px; top: 276px; margin: 0; font-size: 36px; font-weight: 700 }
-     img { position: absolute; right: -30px; bottom: 6px; width: 1010px }
+     h2 { position: absolute; left: 70px; top: 272px; margin: 0; width: 480px; font-size: 34px; font-weight: 700; line-height: 1.15; text-wrap: balance }
+     img { position: absolute; right: -30px; bottom: 6px; width: 940px }
      svg { position: absolute; right: 56px; top: 48px; width: 190px }
      div { position: absolute; inset: auto 0 0; height: 30px; background: repeating-linear-gradient(-45deg, #171437 0 24px, #fff 24px 48px); border-top: 4px solid #171437 }`,
     `<img src="${factory}"><h1>${name.replace(" ", "<br>")}</h1><h2>${title}</h2>${badge}<div></div>`,

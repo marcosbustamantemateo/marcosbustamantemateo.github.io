@@ -1,7 +1,8 @@
 [
   {
     "id": "1",
-    "company": "Innovation Strategies (Siemens)",
+    "company": "Siemens",
+    "formerly": "Innovation Strategies",
     "position": {
       "es": "Desarrollador senior de software",
       "en": "Senior software developer"
@@ -11,8 +12,8 @@
       "en": "10/2023 – Present 3 years and 2 months"
     },
     "description": {
-      "es": "Desarrollo, mantenimiento y soporte de aplicaciones en .NET, Python y JavaScript. Las despliego con Docker en Azure: App Service, Azure Functions, Logic Apps, Key Vault y bases de datos, con algo de Kubernetes. También participo en la toma de requisitos con clientes, la estimación de horas y la planificación.",
-      "en": "I develop, maintain and support applications in .NET, Python and JavaScript. I deploy them with Docker on Azure: App Service, Azure Functions, Logic Apps, Key Vault and databases, with some Kubernetes. I also take part in requirements gathering with clients, estimates and planning."
+      "es": "Trabajo sobre todo para Mars, en sus sistemas internos de planificación financiera: previsiones y presupuestos de los próximos años, con unidades de negocio de todo el mundo conectadas. También en proyectos de sostenibilidad, como la clasificación de envases. Trato en inglés con los product owners de cada región. Desarrollo en .NET, Python y JavaScript, y despliego con Docker en Azure. Entré en Innovation Strategies, una empresa de Siemens que hoy ya es Siemens.",
+      "en": "I work mostly for Mars, on its internal financial planning and forecasting systems: budgets and forecasts for the years ahead, connecting business units around the world. I also work on sustainability projects, such as packaging grading. I deal in English with product owners in each region. I develop in .NET, Python and JavaScript, and deploy with Docker on Azure. I joined Innovation Strategies, a Siemens company that is now simply Siemens."
     },
     "technologies": [
       "C#",
@@ -49,6 +50,10 @@
       "en": "I supervised new development, designed microservice-oriented architectures and organised the team's technical work."
     },
     "technologies": [
+      "MES/MOM",
+      "OPC",
+      "Modbus",
+      "Zebra",
       "C#",
       "ASP.NET",
       "Entity Framework",
@@ -72,10 +77,14 @@
       "en": "01/2022 – 02/2023 1 year and 1 month"
     },
     "description": {
-      "es": "Llevé proyectos a medida de principio a fin: requisitos, diseño, desarrollo, despliegue y puesta en producción, con integración y entrega continuas.",
-      "en": "I took custom projects from start to finish: requirements, design, development, deployment and go-live, with continuous integration and delivery."
+      "es": "Llevé proyectos a medida de principio a fin, de los requisitos a la puesta en producción, sobre todo para fabricantes de plástico por extrusión. Integré equipos Siemens y Rockwell con los protocolos OPC y Modbus, y las impresoras industriales y lectores Zebra que etiquetan y leen en planta.",
+      "en": "I took custom projects from start to finish, from requirements to go-live, mostly for plastic extrusion manufacturers. I integrated Siemens and Rockwell equipment over the OPC and Modbus protocols, and the Zebra industrial printers and scanners used to label and read on the shop floor."
     },
     "technologies": [
+      "MES/MOM",
+      "OPC",
+      "Modbus",
+      "Zebra",
       "C#",
       "ASP.NET",
       "Entity Framework",
@@ -99,10 +108,14 @@
       "en": "09/2020 – 01/2022 1 year and 4 months"
     },
     "description": {
-      "es": "Desarrollé software de Industria 4.0 para planta: órdenes de fabricación, integración con ERP, materiales, trazabilidad y genealogía, autocontrol de lotes, consumos de energía, OEE, indicadores de productividad, personal, calidad, mantenimiento, y recetas y fórmulas maestras (batch).",
-      "en": "I built Industry 4.0 software for the shop floor: manufacturing orders, ERP integration, materials, traceability and genealogy, batch self-inspection, energy consumption, OEE, productivity KPIs, personnel, quality, maintenance, and batch recipes and master formulas."
+      "es": "Diseñé la arquitectura de Almazara Conectada 4.0 y fui su desarrollador principal: un MES con el que una almazara se configura en lugar de programarse. También adapté el MES/MOM propio de Ansotec a otras fábricas: órdenes de fabricación, integración con ERP, trazabilidad y genealogía, calidad, energía, mantenimiento, recetas (batch), OEE e indicadores en Power BI, con un rol para cada persona, del operario al director general.",
+      "en": "I designed the architecture of Almazara Conectada 4.0 and was its main developer: an MES that lets an olive oil mill be configured instead of programmed. I also adapted Ansotec's own MES/MOM to other factories: manufacturing orders, ERP integration, traceability and genealogy, quality, energy, maintenance, batch recipes, OEE and Power BI indicators, with a role for everyone from operator to CEO."
     },
     "technologies": [
+      "MES/MOM",
+      "OPC",
+      "Modbus",
+      "Zebra",
       "C#",
       "ASP.NET",
       "Entity Framework",

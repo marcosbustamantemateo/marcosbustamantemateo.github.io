@@ -1,78 +1,176 @@
 [
   {
     "id": "1",
-    "title": "Royal Chicken BBQ",
-    "titleEn": "Royal Chicken BBQ",
-    "description": {
-      "es": "Web de un asador de Sevilla. La carta se filtra por categorías y el pedido sale con una llamada desde el móvil.",
-      "en": "Website for a grill restaurant in Seville. The menu filters by category and customers order with one tap to call."
+    "art": "extrusion",
+    "title": {
+      "es": "Plantas de extrusión de plástico",
+      "en": "Plastic extrusion plants"
     },
-    "imageUrl": "https://www.marcosbustamantemateo.com/images/projects/royal-chicke-bbq.png",
-    "type": "web",
-    "technologies": [
-      "React",
-      "TypeScript",
-      "Tailwind CSS"
+    "description": {
+      "es": "Mi especialidad en Ansotec. El sistema de Plasgen lo hice casi entero yo, y también trabajé en el de Tupersa.",
+      "en": "My speciality at Ansotec. I built almost all of the system at Plasgen, and also worked on the one at Tupersa."
+    },
+    "tags": [
+      {
+        "icon": "factory",
+        "text": {
+          "es": "Ansotec",
+          "en": "Ansotec"
+        }
+      },
+      {
+        "icon": "trend",
+        "text": {
+          "es": "MES e Industria 4.0",
+          "en": "MES and Industry 4.0"
+        }
+      }
     ],
-    "link": "https://royal-chicken-bbq.netlify.app/",
-    "comingSoon": false,
     "order": 1
   },
   {
     "id": "2",
-    "title": "Oscar Hellboy",
-    "titleEn": "Oscar Hellboy",
-    "description": {
-      "es": "Web de un boxeador profesional de Dos Hermanas. Cuenta su trayectoria y abre un contacto directo por WhatsApp.",
-      "en": "Website for a professional boxer based near Seville. It tells his story and puts visitors in touch over WhatsApp."
+    "art": "labels",
+    "title": {
+      "es": "Etiquetas que salen solas",
+      "en": "Labels that print themselves"
     },
-    "imageUrl": "https://www.marcosbustamantemateo.com/images/projects/oscar-hellboy.png",
-    "type": "web",
-    "technologies": [
-      "React",
-      "Vite",
-      "CSS"
+    "description": {
+      "es": "En Los Gallombares automaticé el etiquetado de los manojos de espárragos. Impresoras industriales y pistolas QR, también en almazaras y plantas de plástico.",
+      "en": "At Los Gallombares I automated the labelling of asparagus bundles. Industrial printers and QR scanners, also in olive oil mills and plastic plants."
+    },
+    "tags": [
+      {
+        "icon": "factory",
+        "text": {
+          "es": "Ansotec",
+          "en": "Ansotec"
+        }
+      },
+      {
+        "icon": "zebra",
+        "text": {
+          "es": "Zebra",
+          "en": "Zebra"
+        }
+      }
     ],
-    "link": "https://oscar-hellboy.netlify.app/",
-    "comingSoon": false,
     "order": 2
   },
   {
     "id": "3",
-    "title": "Generador de memes",
-    "titleEn": "Meme generator",
-    "description": {
-      "es": "Elige una plantilla popular, escribe, arrastra los textos y descarga o comparte la imagen. Se compone en el navegador con Canvas, en español e inglés.",
-      "en": "Pick a popular template, write, drag the captions into place and download or share the image. Composed in the browser with Canvas, in Spanish and English."
+    "art": "board",
+    "title": {
+      "es": "Del operario al CEO",
+      "en": "From operator to CEO"
     },
-    "imageUrl": "https://www.marcosbustamantemateo.com/images/projects/meme-generator.png",
-    "type": "web",
-    "technologies": [
-      "React",
-      "TypeScript",
-      "Canvas"
+    "description": {
+      "es": "Cada rol ve lo suyo. El operario trabaja en la línea y la dirección decide con indicadores de productividad y trazabilidad completa, sacados de los mismos datos.",
+      "en": "Everyone sees what they need. Operators run the line, and management decides with productivity indicators and full traceability, all from the same data."
+    },
+    "tags": [
+      {
+        "icon": "factory",
+        "text": {
+          "es": "Ansotec",
+          "en": "Ansotec"
+        }
+      },
+      {
+        "icon": "powerbi",
+        "text": {
+          "es": "Power BI",
+          "en": "Power BI"
+        }
+      }
     ],
-    "link": "https://mbm-meme-generator.netlify.app/",
-    "comingSoon": false,
     "order": 3
   },
   {
     "id": "4",
-    "title": "Mapa de COVID-19",
-    "titleEn": "COVID-19 map",
-    "description": {
-      "es": "Mapa mundial con los casos registrados en cada país y un comparador entre países.",
-      "en": "World map of recorded cases in each country, with a tool to compare countries."
+    "art": "forecast",
+    "title": {
+      "es": "Planificación financiera global",
+      "en": "Global financial planning"
     },
-    "imageUrl": "https://www.marcosbustamantemateo.com/images/projects/covid-19-reports.png",
-    "type": "web",
-    "technologies": [
-      "React",
-      "Gatsby",
-      "Leaflet"
+    "description": {
+      "es": "Para Mars, la de las chocolatinas: sistemas internos con las previsiones de los próximos años, que conectan sus unidades de negocio de todo el mundo.",
+      "en": "For Mars, the chocolate maker: internal planning and forecasting systems for the years ahead, connecting its business units around the world."
+    },
+    "tags": [
+      {
+        "icon": "siemens",
+        "text": {
+          "es": "Siemens",
+          "en": "Siemens"
+        }
+      },
+      {
+        "icon": "languages",
+        "text": {
+          "es": "En inglés, con product owners de cada región",
+          "en": "With product owners in each region"
+        }
+      }
     ],
-    "link": "https://covid-19-dd7e1.web.app/",
-    "comingSoon": false,
     "order": 4
+  },
+  {
+    "id": "5",
+    "art": "packaging",
+    "title": {
+      "es": "Envases con nota",
+      "en": "Packaging, graded"
+    },
+    "description": {
+      "es": "También para Mars: cada envase recibe una nota, de la A hacia abajo, según lo sostenible que es.",
+      "en": "Also for Mars: each package gets a grade, from A downwards, based on how sustainable it is."
+    },
+    "tags": [
+      {
+        "icon": "siemens",
+        "text": {
+          "es": "Siemens",
+          "en": "Siemens"
+        }
+      },
+      {
+        "icon": "leaf",
+        "text": {
+          "es": "Sostenibilidad",
+          "en": "Sustainability"
+        }
+      }
+    ],
+    "order": 5
+  },
+  {
+    "id": "6",
+    "art": "sealed",
+    "title": {
+      "es": "Lo que no puedo enseñar",
+      "en": "What I can't show you"
+    },
+    "description": {
+      "es": "Hay muchos más proyectos, protegidos por los acuerdos de confidencialidad que firmo con cada cliente. Y si prefieres que salga con tu marca, también trabajo así.",
+      "en": "There are many more projects, covered by the confidentiality agreements I sign with clients. And if you would rather release it under your own brand, I work that way too."
+    },
+    "tags": [
+      {
+        "icon": "lock",
+        "text": {
+          "es": "Confidencial",
+          "en": "Confidential"
+        }
+      },
+      {
+        "icon": "tag",
+        "text": {
+          "es": "Marca blanca",
+          "en": "White label"
+        }
+      }
+    ],
+    "order": 6
   }
 ]

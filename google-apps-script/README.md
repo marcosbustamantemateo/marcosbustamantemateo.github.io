@@ -10,12 +10,12 @@ Cuando alguien envía el formulario, este script:
 
 Cada mañana te recuerda los leads que llevan más de un día en «Nueva».
 
-## Instalarlo (unos 10 minutos)
+## Instalarlo (unos 5 minutos)
 
-1. Crea una hoja de cálculo nueva en [sheets.new](https://sheets.new) y llámala «Portfolio: leads». No la compartas con nadie.
-2. Abre **Extensiones > Apps Script**. Borra lo que haya y pega el contenido de `Code.gs`.
+1. Abre [script.new](https://script.new) con la cuenta de Google en la que quieres recibir los mensajes.
+2. Borra lo que haya y pega el contenido de `Code.gs`.
 3. En **Configuración del proyecto** (la rueda), marca **Mostrar el archivo de manifiesto «appsscript.json»**. Vuelve al editor, abre ese archivo y sustituye su contenido por el de `appsscript.json`.
-4. Guarda, elige la función `configurar` y pulsa **Ejecutar**. Google pedirá permisos y avisará de que la aplicación no está verificada, porque es tuya: **Configuración avanzada > Ir a (nombre del proyecto)**.
+4. Guarda, elige la función `configurar` y pulsa **Ejecutar**. Google pedirá permisos y avisará de que la aplicación no está verificada, porque es tuya: **Configuración avanzada > Ir a (nombre del proyecto)**. Crea en tu Drive la hoja «Portfolio: leads», que solo ves tú; su enlace sale en el registro.
 5. Ejecuta `probar`. Deben aparecer una fila en la hoja y dos correos en tu bandeja. Borra la fila y el contacto de prueba.
 6. **Implementar > Nueva implementación > Aplicación web**. Ejecutar como: **tú**. Quién tiene acceso: **Cualquier usuario**. Copia la dirección, que termina en `/exec`.
 7. Pega esa dirección en `LEADS_URL`, en `src/site/config.ts`, y haz push a `development`. La dirección es pública: no es una clave.

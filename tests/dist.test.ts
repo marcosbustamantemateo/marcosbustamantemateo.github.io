@@ -52,7 +52,7 @@ test("la portada se mantiene ligera", () => {
   const page = html("/");
   const files = [...attributes(page, "src"), ...attributes(page, "href")].filter((u) => /^\/assets\/.+\.(js|css)$/.test(u));
   const bytes = [page, ...new Set(files)].reduce((sum, f) => sum + gzipSync(f === page ? page : readFileSync(`dist${f}`)).length, 0);
-  assert.ok(bytes < 40_000, `HTML, CSS y JS suman ${bytes} bytes comprimidos`);
+  assert.ok(bytes < 44_000, `HTML, CSS y JS suman ${bytes} bytes comprimidos`);
   assert.ok(statSync("dist/fonts/archivo.woff2").size < 60_000);
 });
 

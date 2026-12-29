@@ -1,16 +1,16 @@
 {
   "name": "Marcos Bustamante",
   "title": {
-    "es": "Desarrollador senior .NET y full stack",
-    "en": "Senior .NET and full stack developer"
+    "es": "Desarrollador senior .NET especializado en Industria 4.0",
+    "en": "Senior .NET developer specialised in Industry 4.0"
   },
   "subtitle": {
     "es": "Desarrollo el software con el que fábricas y empresas trabajan cada día.",
     "en": "I build the software that factories and companies run on every day."
   },
   "description": {
-    "es": "Desde 2018 desarrollo software para empresas, sobre todo con .NET y C#. He trabajado en Fujitsu y Grupo Oesía, y pasé tres años en Ansotec con sistemas MES/MOM: el software que planifica, registra y traza lo que ocurre en una fábrica. Entré como desarrollador y acabé como responsable técnico del departamento.\n\nAhora soy desarrollador senior en Innovation Strategies, una empresa de Siemens. Trabajo con .NET, Python y JavaScript sobre Azure, y hablo directamente con los clientes para concretar requisitos y estimar plazos.",
-    "en": "I have been building business software since 2018, mostly with .NET and C#. I worked at Fujitsu and Grupo Oesía, then spent three years at Ansotec on MES/MOM systems: the software that schedules, records and traces what happens in a factory. I joined as a developer and left as the department's technical lead.\n\nToday I am a senior developer at Innovation Strategies, a Siemens company. I work with .NET, Python and JavaScript on Azure, and talk directly with clients to pin down requirements and estimate timelines."
+    "es": "Desarrollo software desde 2018, sobre todo con .NET y C#, y mi especialidad es la Industria 4.0. En Ansotec pasé tres años con sistemas MES/MOM, el software que planifica, registra y traza lo que ocurre en una fábrica. Diseñé la arquitectura de Almazara Conectada 4.0, que usan productores de aceite como Grupo De Prado, y trabajé para fabricantes de plástico como Plasgen y Tupersa. Entré como desarrollador y acabé como responsable técnico del departamento.\n\nAhora trabajo en Siemens, sobre todo para Mars: planificación financiera a nivel mundial y sostenibilidad, con .NET, Python y JavaScript sobre Azure. Hablo directamente con los clientes, en español o en inglés, para concretar requisitos y estimar plazos.",
+    "en": "I have been building software since 2018, mostly with .NET and C#, and Industry 4.0 is my speciality. I spent three years at Ansotec on MES/MOM systems, the software that schedules, records and traces what happens in a factory. I designed the architecture of Almazara Conectada 4.0, used by olive oil producers such as Grupo De Prado, and worked for plastic manufacturers such as Plasgen and Tupersa. I joined as a developer and left as the department's technical lead.\n\nToday I work at Siemens, mostly for Mars: worldwide financial planning and sustainability, with .NET, Python and JavaScript on Azure. I talk directly with clients, in Spanish or English, to pin down requirements and estimate timelines."
   },
   "commitment": {
     "es": "Escribo código eficiente que el siguiente equipo pueda entender y mantener.",

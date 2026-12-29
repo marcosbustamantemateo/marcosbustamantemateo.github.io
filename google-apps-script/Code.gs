@@ -25,12 +25,16 @@ var MAX_HORA = 15, MAX_DIA = 50, MAX_ACUSES_DIA = 40;
 function configurar() {
   var props = PropertiesService.getScriptProperties();
   if (!props.getProperty('AVISAR_A')) props.setProperty('AVISAR_A', Session.getEffectiveUser().getEmail());
-  props.setProperty('LIBRO', SpreadsheetApp.getActiveSpreadsheet().getId()); // La web no puede pedir la hoja «activa»: hay que abrirla por su identificador.
+  if (!props.getProperty('LIBRO')) { // Si el script no está dentro de una hoja, la crea. Queda en tu Drive y solo la ves tú.
+    var libro = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.create('Portfolio: leads');
+    props.setProperty('LIBRO', libro.getId()); // La web no puede pedir la hoja «activa»: hay que abrirla por su identificador.
+  }
   hoja_();
   plantillas_();
   People.People.Connections.list('people/me', { pageSize: 1, personFields: 'names' });
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'recordar') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('recordar').timeBased().everyDays(1).atHour(9).inTimezone(ZONA).create();
+  Logger.log('Tu hoja de leads: ' + enlaceLibro_());
   Logger.log('Listo. Ahora: Implementar > Nueva implementación > Aplicación web.');
 }
 

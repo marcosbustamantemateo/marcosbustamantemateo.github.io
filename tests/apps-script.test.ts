@@ -7,12 +7,12 @@ import vm from "node:vm";
 const code = readFileSync("google-apps-script/Code.gs", "utf8");
 type Mail = { to: string; subject: string; body: string; htmlBody: string; replyTo: string };
 type Row = unknown[];
-let sheets: Record<string, Row[]>, mails: Mail[], contacts: { names: { givenName: string }[] }[], known: string[], telegram: { url: string; text: string }[], triggers: string[];
+let sheets: Record<string, Row[]>, mails: Mail[], contacts: { names: { givenName: string }[] }[], known: string[], telegram: { url: string; text: string }[], triggers: string[], created: string[], standalone: boolean;
 let broken: Set<string>, props: Record<string, string>, cache: Map<string, string>;
 let run: (fn: string) => void, post: (body: unknown) => { ok: boolean; error?: string };
 
 beforeEach(() => {
-  sheets = {}; mails = []; contacts = []; known = []; telegram = []; triggers = []; broken = new Set(); cache = new Map();
+  sheets = {}; mails = []; contacts = []; known = []; telegram = []; triggers = []; created = []; standalone = false; broken = new Set(); cache = new Map();
   props = { AVISAR_A: "yo@example.com", LIBRO: "libro1" };
   const fail = (what: string) => { if (broken.has(what)) throw new Error(what); };
   // Lo que solo da aspecto se acepta y se ignora; los valores sí se comprueban.
@@ -34,7 +34,7 @@ beforeEach(() => {
   const ctx = vm.createContext({
     console: { error() {} }, Logger: { log() {} }, Session: { getEffectiveUser: () => ({ getEmail: () => "cuenta@example.com" }) },
     PropertiesService: { getScriptProperties: () => ({ getProperty: (k: string) => props[k] ?? null, setProperty: (k: string, v: string) => { props[k] = v; } }) },
-    SpreadsheetApp: { WrapStrategy: {}, BandingTheme: {}, newDataValidation: () => look({}), newConditionalFormatRule: () => look({}), getActiveSpreadsheet: () => book, openById: () => book, flush() {} },
+    SpreadsheetApp: { WrapStrategy: {}, BandingTheme: {}, newDataValidation: () => look({}), newConditionalFormatRule: () => look({}), getActiveSpreadsheet: () => (standalone ? null : book), create: (name: string) => { created.push(name); return book; }, openById: () => book, flush() {} },
     UrlFetchApp: { fetch: (url: string, o: { payload: string }) => { if (broken.has("red")) throw new Error(url); telegram.push({ url, text: JSON.parse(o.payload).text }); return { getContentText: () => '{"ok":true,"result":{}}' }; } },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     CacheService: { getScriptCache: () => ({ get: (k: string) => cache.get(k) ?? null, put: (k: string, v: string) => cache.set(k, v), remove: (k: string) => cache.delete(k) }) },
@@ -148,4 +148,14 @@ test("script: cada mañana recuerda solo lo que lleva más de un día sin respon
   sheets.Leads[1][1] = "Respondida";
   run("recordar");
   assert.equal(mails.length, 1);
+});
+
+test("script: si no está dentro de una hoja, crea la suya una sola vez", () => {
+  standalone = true;
+  delete props.LIBRO;
+  run("configurar");
+  run("configurar");
+  assert.deepEqual(created, ["Portfolio: leads"]);
+  assert.deepEqual(post(lead), { ok: true });
+  assert.equal(sheets.Leads.length, 2);
 });

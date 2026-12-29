@@ -1,5 +1,26 @@
 [
   {
+    "id": "industry",
+    "label": {
+      "es": "Industria 4.0",
+      "en": "Industry 4.0"
+    },
+    "description": {
+      "es": "Sistemas de planta, protocolos y dispositivos industriales",
+      "en": "Shop floor systems, industrial protocols and devices"
+    },
+    "icon": "Factory",
+    "technologies": [
+      "MES/MOM",
+      "OPC",
+      "Modbus",
+      "Siemens",
+      "Rockwell Automation",
+      "Zebra"
+    ],
+    "order": 0
+  },
+  {
     "id": "backend",
     "label": {
       "es": "Backend",
