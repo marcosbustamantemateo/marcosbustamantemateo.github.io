@@ -35,7 +35,7 @@ export function setupContactForm(form: HTMLFormElement, onSent: () => void) {
   const messages = JSON.parse(form.dataset.messages!) as Record<string, string>;
   const { url = "", lang = "es", email: to = "" } = form.dataset;
   const status = form.querySelector<HTMLElement>("#form-status")!, parcel = document.getElementById("parcel")!;
-  const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+  const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!, byMail = form.querySelector<HTMLElement>("#form-mail")!;
   const input = (name: string) => form.elements.namedItem(name) as HTMLInputElement | RadioNodeList;
   const text = (name: string) => (input(name) as { value: string }).value.trim();
   const read = (): Fields => ({ kind: text("kind"), name: text("name"), email: text("email"), message: text("message") });
@@ -62,13 +62,11 @@ export function setupContactForm(form: HTMLFormElement, onSent: () => void) {
   const offerMail = (message: string, fields: Fields) => {
     const label = form.querySelector<HTMLInputElement>("[name=kind]:checked")?.dataset.label;
     const links = mailLinks(to, `${messages.subject}: ${label}`, fields);
-    const make = (href: string, name: string) => {
-      const a = document.createElement("a");
-      a.href = href; a.textContent = name; a.className = "button button-quiet";
-      if (href.startsWith("https")) { a.target = "_blank"; a.rel = "noopener"; }
-      return a;
-    };
-    status.replaceChildren(message, make(links.gmail, messages.gmail), make(links.mail, messages.mail));
+    for (const a of byMail.querySelectorAll("a")) a.href = links[a.dataset.via as keyof typeof links];
+    status.textContent = message;
+    byMail.hidden = false;
+    // En una pantalla baja, el paso que falta quedaría fuera de la vista.
+    byMail.scrollIntoView({ block: "center" });
   };
 
   form.noValidate = true;
@@ -76,8 +74,10 @@ export function setupContactForm(form: HTMLFormElement, onSent: () => void) {
   // Una vez marcado un error, se revisa mientras se escribe para que desaparezca al corregirlo.
   form.addEventListener("input", (event) => {
     const { name } = event.target as HTMLInputElement;
-    parcel.classList.remove("is-sent");
+    parcel.classList.remove("is-sent", "is-closed");
     build();
+    // Si se cambia algo, los enlaces ya preparados llevarían el texto anterior.
+    if (!byMail.hidden) { byMail.hidden = true; status.textContent = ""; }
     if (name !== "website" && failed(name)) showErrors(validate(read()), name);
   });
 
@@ -87,6 +87,7 @@ export function setupContactForm(form: HTMLFormElement, onSent: () => void) {
     const fields = read(), invalid = validate(fields);
     showErrors(invalid);
     status.textContent = "";
+    byMail.hidden = true;
     if (invalid.length) return focusable(invalid[0]).focus();
     if (!url) { parcel.classList.add("is-closed"); return offerMail(messages.ready, fields); }
 

@@ -17,7 +17,7 @@ export function Hero({ lang, t }: { lang: Lang; t: Copy }) {
         </h1>
         <div className="hero-side">
           <p className="hero-role">{content.about.title[lang]}</p>
-          <p>{t.hero}</p>
+          <p>{t.hero} <span className="if-motion">{t.heroTry}</span></p>
           <p className="actions">
             <a className="button" href="#contact"><Send />{t.write}</a>
             <a className="button button-quiet" href={CV_FILES[lang]} data-track="cv_download" data-track-id={lang}><Download />{t.cv}</a>

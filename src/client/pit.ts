@@ -16,18 +16,24 @@ export function setupPit(pit: HTMLElement, filters: HTMLElement) {
   }
 
   pit.classList.add("is-live");
-  let width = 0, height = 0, base = 0, inside = false, visible = false, frame = 0, chosen = "";
+  let width = 0, height = 0, base = 0, small = false, named: Ball | null = null, inside = false, visible = false, frame = 0, chosen = "";
   const balls: Ball[] = items.map((el) => ({ el, group: el.dataset.group!, x: 0, y: 0, vx: 0, vy: 0, r: 40, to: 40, spin: 0 }));
 
   const size = () => {
     width = pit.clientWidth; height = pit.clientHeight;
     // El tamaño sale de repartir el sitio entre todas las piezas.
     base = Math.min(56, Math.sqrt((width * height * 0.6) / balls.length / Math.PI));
+    // Si el nombre no se va a leer, la ficha enseña solo su icono; al tocarla crece y lo dice.
+    small = base < 40;
+    pit.classList.toggle("is-small", small);
     pit.style.setProperty("--size", `${(base * 2).toFixed(1)}px`);
     for (const b of balls) { b.to = goal(b); b.r = b.to; b.x = Math.min(Math.max(b.x, b.r), width - b.r); }
     wake();
   };
-  const goal = (b: Ball) => base * (chosen === "" ? 1 : b.group === chosen ? 1.35 : 0.72);
+  const goal = (b: Ball) => base * (b === named ? 1.95 : chosen === "" ? 1 : b.group === chosen ? (small ? 1.8 : 1.35) : small ? 0.55 : 0.72);
+  const retarget = () => {
+    for (const b of balls) { b.to = goal(b); b.el.classList.toggle("is-named", b === named || (chosen !== "" && b.group === chosen)); }
+  };
   const place = () => balls.forEach((b, i) => { b.x = b.r + ((i * 0.618) % 1) * (width - 2 * b.r); b.y = -b.r - (i / balls.length) * height * 1.7; b.vx = b.vy = 0; });
 
   let grabbed: Ball | null = null, px = 0, py = 0, pvx = 0, pvy = 0, calm = 0;
@@ -79,7 +85,9 @@ export function setupPit(pit: HTMLElement, filters: HTMLElement) {
     if (!b) return;
     chosen = b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.group!;
     choose(chosen);
-    for (const ball of balls) { ball.to = goal(ball); if (ball.group === chosen) { ball.vy -= 750; ball.vx += (width / 2 - ball.x) * 1.2; } else ball.vy -= 120; }
+    named = null;
+    retarget();
+    for (const ball of balls) { if (ball.group === chosen) { ball.vy -= 750; ball.vx += (width / 2 - ball.x) * 1.2; } else ball.vy -= 120; }
     wake();
   });
   const point = (e: PointerEvent) => { const box = pit.getBoundingClientRect(); px = e.clientX - box.left; py = e.clientY - box.top; };
@@ -88,6 +96,7 @@ export function setupPit(pit: HTMLElement, filters: HTMLElement) {
     if (!el) return;
     point(e);
     const ball = balls.find((b) => b.el === el)!;
+    if (small) { named = ball; retarget(); }
     if (e.pointerType === "mouse") { grabbed = ball; e.preventDefault(); } else { ball.vy -= 900; ball.vx += (Math.random() - 0.5) * 700; }
     wake();
   });

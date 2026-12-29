@@ -1,6 +1,7 @@
 import { AtSign, BriefcaseBusiness, Copy as CopyIcon, Check, Download, Factory, Github, Globe, Linkedin, Mail, MessageCircle, PenLine, Send, User, Webhook, Workflow } from "lucide-react";
 import { CV_FILES, EMAIL, GITHUB, LEADS_URL, LINKEDIN, PATHS, type Lang } from "./config";
 import type { Copy } from "./copy";
+import { BrandIcon } from "./icons";
 
 export const KINDS = { web: Globe, api: Webhook, factory: Factory, automate: Workflow, hire: BriefcaseBusiness, other: MessageCircle };
 
@@ -71,10 +72,15 @@ export function Order({ lang, t }: { lang: Lang; t: Copy }) {
           </div>
           <div className="order-end">
             {/* Lo activa src/client/contact.ts: sin JavaScript, el contacto es el email de al lado. */}
-            <button className="button button-big" type="submit" disabled><Send />{t.form.submit}</button>
+            <button className="button button-big" type="submit" disabled>{LEADS_URL ? <><Send />{t.form.submit}</> : <><PenLine />{t.form.prepare}</>}</button>
             <a href={PATHS.privacy[lang]}>{t.form.privacyLink}</a>
           </div>
           <p id="form-status" role="status" />
+          {/* Para enviar el mensaje ya escrito. Lo enseña src/client/contact.ts. */}
+          <p id="form-mail" hidden>
+            <a className="button button-quiet" data-via="gmail" target="_blank" rel="noopener"><BrandIcon id="gmail" />Gmail</a>
+            <a className="button button-quiet" data-via="mail"><Mail />{t.form.mail}</a>
+          </p>
         </form>
       </div>
     </section>

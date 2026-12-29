@@ -4,7 +4,7 @@ import { clamp, scrub, still } from "./motion";
 export function setupFlow(root: HTMLElement, button: HTMLButtonElement) {
   const svg = root.querySelector("svg.flow-line")!, [rail, done] = svg.querySelectorAll("path");
   const packet = root.querySelector<HTMLElement>(".flow-packet")!, nodes = [...root.querySelectorAll<HTMLElement>("li")];
-  let length = 0, stops: number[] = [], scrolled = still ? 1 : 0, sending = 0;
+  let length = 0, stops: number[] = [], scrolled = still ? 1 : 0, sending = 0, follow = false;
 
   const show = (p: number, travelling: boolean) => {
     done.style.strokeDashoffset = String(1 - p);
@@ -42,17 +42,22 @@ export function setupFlow(root: HTMLElement, button: HTMLButtonElement) {
     if (!sending) show(scrolled, false);
   });
 
+  for (const type of ["wheel", "touchmove", "keydown"]) addEventListener(type, () => { follow = false; }, { passive: true });
+
   button.addEventListener("click", () => {
     const label = button.querySelector("span")!;
     label.textContent = button.dataset.again!;
-    if (still) return;
     cancelAnimationFrame(sending);
+    follow = true;
     const start = performance.now();
     const run = (now: number) => {
       const t = clamp((now - start) / 4200);
       // Se para un momento en cada servicio.
       const step = Math.min(2.999, t * 3), i = Math.floor(step), f = clamp((step - i - 0.22) / 0.78);
       show((i + f * f * (3 - 2 * f)) / 3, true);
+      // En una pantalla pequeña, la página acompaña al paquete para que no se salga por abajo.
+      const below = packet.getBoundingClientRect().top - innerHeight * 0.55;
+      if (follow && below > 0) scrollBy({ top: Math.ceil(below * 0.12), behavior: "instant" });
       if (t < 1) sending = requestAnimationFrame(run);
       else { sending = 0; show(1, true); setTimeout(() => { if (!sending) show(scrolled, false); }, 900); }
     };

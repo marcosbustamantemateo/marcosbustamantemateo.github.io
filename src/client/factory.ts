@@ -237,14 +237,22 @@ export function setupFactory(root: HTMLElement) {
     const station = line.stations.find((s) => s.id === id)!;
     line.break(id);
     bumps[id] = 1;
-    if (station.broken) say(texts.broken.replace("{m}", texts.stations[id]), true);
+    // Con la línea parada no iría nadie a arreglarla.
+    if (station.broken && !running) setRunning(true);
+    tell();
     sync();
   }
   function sync() {
     for (const key of keys) key.setAttribute("aria-pressed", String(line.stations.find((s) => s.id === key.dataset.station)!.broken));
     if (still) draw();
   }
-  line.onFixed = (s) => { say(texts.fixed.replace("{m}", texts.stations[s.id])); sync(); };
+  /** Mientras quede una avería, es lo que hay que contar. */
+  function tell(otherwise?: string) {
+    const down = line.worker.target?.broken ? line.worker.target : line.stations.find((s) => s.broken);
+    if (down) say(texts.broken.replace("{m}", texts.stations[down.id]), true);
+    else if (otherwise) say(otherwise);
+  }
+  line.onFixed = (s) => { tell(texts.fixed.replace("{m}", texts.stations[s.id])); sync(); };
 
   for (const key of keys) {
     const id = key.dataset.station as StationId;
@@ -259,12 +267,13 @@ export function setupFactory(root: HTMLElement) {
     if (still) draw();
   });
   const run = get<HTMLButtonElement>("[data-run]"), fast = get<HTMLButtonElement>("[data-speed]");
-  run.addEventListener("click", () => {
-    running = !running;
-    run.setAttribute("aria-label", running ? texts.pause : texts.play);
-    run.classList.toggle("is-stopped", !running);
-    say(running ? texts.running : texts.paused);
-  });
+  function setRunning(on: boolean) {
+    running = on;
+    run.setAttribute("aria-label", on ? texts.pause : texts.play);
+    run.classList.toggle("is-stopped", !on);
+    if (on) tell(texts.running); else say(texts.paused);
+  }
+  run.addEventListener("click", () => setRunning(!running));
   fast.addEventListener("click", () => { speed = speed === 1 ? 3 : 1; fast.setAttribute("aria-pressed", String(speed > 1)); });
 
   // Tocar una máquina en el dibujo hace lo mismo que su botón; arrastrar gira la planta.

@@ -1,4 +1,4 @@
-import { Send } from "lucide-react";
+import { Play } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Copy } from "./copy";
 
@@ -40,7 +40,7 @@ export function Services({ t }: { t: Copy }) {
           <h2 id="services-title" data-r="left">{t.servicesTitle}</h2>
           <div data-r="right">
             <p>{t.servicesIntro}</p>
-            <button type="button" className="button button-yellow" id="flow-run" data-again={t.servicesRunAgain}><Send /><span>{t.servicesRun}</span></button>
+            <button type="button" className="button button-yellow if-motion" id="flow-run" data-again={t.servicesRunAgain}><Play /><span>{t.servicesRun}</span></button>
           </div>
         </div>
         <div className="flow" data-scrub="flow">

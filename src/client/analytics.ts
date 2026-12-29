@@ -61,7 +61,13 @@ function readConsent() {
 export function setupConsent(banner: HTMLElement, reopen: HTMLElement) {
   const consent = readConsent();
   if (consent === "yes") load();
-  banner.hidden = consent !== null;
+  // La primera pantalla se ve entera: se pregunta al empezar a bajar. Hasta entonces no se mide nada.
+  const ask = () => {
+    if (scrollY < innerHeight * 0.35) return;
+    removeEventListener("scroll", ask);
+    if (reopen.hidden) banner.hidden = false;
+  };
+  if (consent === null) { addEventListener("scroll", ask, { passive: true }); ask(); }
   reopen.hidden = consent === null;
 
   banner.addEventListener("click", (event) => {

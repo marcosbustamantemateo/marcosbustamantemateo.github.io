@@ -15,7 +15,7 @@ export function Stack({ lang, t }: { lang: Lang; t: Copy }) {
       <div className="wrap">
         <div className="pit-head">
           <h2 id="stack-title" data-r="left">{t.stackTitle}</h2>
-          <p data-r="right">{t.stackHint}</p>
+          <p className="if-motion" data-r="right">{t.stackHint}</p>
         </div>
         <div className="pit-filters" role="group" aria-label={t.stackTitle} data-r="up">
           <button type="button" data-group="" aria-pressed="true"><Shapes />{t.all}</button>

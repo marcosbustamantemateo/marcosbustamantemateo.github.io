@@ -1,4 +1,4 @@
-import { ExternalLink, PackagePlus } from "lucide-react";
+import { ExternalLink, PackagePlus, Send } from "lucide-react";
 import type { Lang } from "./config";
 import { content } from "./content";
 import type { Copy } from "./copy";
@@ -41,7 +41,7 @@ export function Projects({ lang, t }: { lang: Lang; t: Copy }) {
           <li className="crate crate-yours">
             <PackagePlus aria-hidden="true" />
             <h3>{t.yours.title}</h3>
-            <a className="button" href="#contact">{t.yours.action}</a>
+            <a className="button" href="#contact"><Send />{t.yours.action}</a>
           </li>
         </ul>
         <div className="belt-rollers" aria-hidden="true">{Array.from({ length: 28 }, (_, i) => <i key={i} />)}</div>

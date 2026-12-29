@@ -92,8 +92,9 @@ export function CareerBoard({ employers, lang, t }: { employers: Employer[]; lan
                 <button type="button" aria-expanded={false} aria-controls={`${row.id}-detail`}>
                   <span className="row-logo">{row.logo}</span>
                   <span className="row-name">{row.name}<small>{formatPeriod(row.dates, lang)}</small></span>
-                  <svg className="row-track" width="100%" height={HEIGHT} aria-hidden="true">
-                    <g className="row-bars">
+                  <span className="row-track" aria-hidden="true">
+                    <svg width="100%" height={HEIGHT}>{grid}</svg>
+                    <svg className="row-bars" width="100%" height={HEIGHT}>
                       {row.steps.map((step, i) => {
                         // Los puestos se solapan un mes en los datos: cada uno acaba donde empieza el siguiente.
                         const next = row.kind === "study" ? undefined : row.steps[i + 1]?.dates.start;
@@ -101,10 +102,8 @@ export function CareerBoard({ employers, lang, t }: { employers: Employer[]; lan
                         const height = row.kind === "study" ? 100 : (100 * (i + 1)) / row.steps.length;
                         return <rect key={step.id} x={x(step.dates.start)} width={x(axisStart + end - step.dates.start)} y={`${100 - height}%`} height={`${height}%`} />;
                       })}
-                    </g>
-                    <rect className="row-cover" width="100%" height="100%" />
-                    {grid}
-                  </svg>
+                    </svg>
+                  </span>
                   <ChevronDown className="row-chevron" />
                 </button>
               </h3>
