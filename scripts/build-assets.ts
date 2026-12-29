@@ -19,6 +19,7 @@ const server = await createServer({
   logLevel: "error",
 });
 const { cvBody, cvStyle, ogText } = await server.ssrLoadModule("/src/site/Cv.tsx");
+const { markSvg, tinySvg } = await server.ssrLoadModule("/src/site/Logo.tsx");
 
 const font = readFileSync(path.join(root, "public/fonts/archivo.woff2")).toString("base64");
 const html = (style: string, body: string, title = "", lang = "es") => `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${title}</title><style>
@@ -49,6 +50,7 @@ async function factoryPicture() {
   return picture;
 }
 const factory = await factoryPicture();
+const badge = readFileSync(publicFile("images/logo.svg"), "utf8");
 
 for (const lang of ["es", "en"]) {
   await show(html(cvStyle, cvBody(lang), "CV Marcos Bustamante", lang));
@@ -61,20 +63,25 @@ for (const lang of ["es", "en"]) {
      h1 { position: absolute; margin: 0; left: 64px; top: 52px; font-size: 118px; font-stretch: 125%; font-weight: 800; letter-spacing: -.05em; line-height: .88 }
      h2 { position: absolute; left: 70px; top: 276px; margin: 0; font-size: 36px; font-weight: 700 }
      img { position: absolute; right: -30px; bottom: 6px; width: 1010px }
+     svg { position: absolute; right: 56px; top: 48px; width: 190px }
      div { position: absolute; inset: auto 0 0; height: 30px; background: repeating-linear-gradient(-45deg, #171437 0 24px, #fff 24px 48px); border-top: 4px solid #171437 }`,
-    `<img src="${factory}"><h1>${name.replace(" ", "<br>")}</h1><h2>${title}</h2><div></div>`,
+    `<img src="${factory}"><h1>${name.replace(" ", "<br>")}</h1><h2>${title}</h2>${badge}<div></div>`,
   ));
   await page.screenshot({ path: publicFile(`images/og-${lang}.png`) });
 }
 
 async function icon(size: number) {
   await page.setViewportSize({ width: size, height: size });
+  const tiny = size < 64;
   await show(html(
-    `body { margin: 0; height: ${size}px; display: grid; place-items: center; background: #ffc21a } svg { width: ${size * 0.8}px; height: ${size * 0.8}px }`,
-    `<svg viewBox="0 0 48 52" stroke="#171437" stroke-width="2.5" stroke-linejoin="round"><path fill="#fff" d="M24 2 46 13 24 24 2 13z"/><path fill="#2b59ff" d="M2 13l22 11v26L2 39z"/><path fill="#ff4d3d" d="M46 13 24 24v26l22-11z"/><rect x="${size < 64 ? 7 : 10}" y="${size < 64 ? 17 : 20}" width="${size < 64 ? 34 : 28}" height="${size < 64 ? 23 : 18}" rx="4" fill="#fff"/><text x="24" y="${size < 64 ? 34.5 : 33.6}" text-anchor="middle" fill="#171437" stroke="none" font-family="Archivo" font-weight="800" font-size="${size < 64 ? 17 : 13.5}">MB</text></svg>`,
+    `body { margin: 0; height: ${size}px; display: grid; place-items: center; background: ${tiny ? "transparent" : "#ffc21a"} } svg { width: ${size * (tiny ? 1 : 0.84)}px; height: ${size * (tiny ? 1 : 0.84)}px }`,
+    `<svg viewBox="0 0 200 200">${tiny ? tinySvg : markSvg}</svg>`,
   ));
-  return page.screenshot();
+  return page.screenshot({ omitBackground: tiny });
 }
+await page.setViewportSize({ width: 600, height: 600 });
+await show(html("body { margin: 0 } svg { display: block }", badge));
+await page.screenshot({ path: publicFile("images/logo.png"), omitBackground: true });
 writeFileSync(publicFile("images/icon-192.png"), await icon(192));
 writeFileSync(publicFile("images/icon-512.png"), await icon(512));
 writeFileSync(publicFile("images/apple-touch-icon.png"), await icon(180));

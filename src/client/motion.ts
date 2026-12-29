@@ -64,6 +64,9 @@ export function setupMotion() {
   reveals.push(...document.querySelectorAll<HTMLElement>("[data-r]"));
   reveal();
   counters();
+  // El anillo del logo gira con la página, y al subir gira al revés.
+  const mark = document.querySelector<HTMLElement>(".mark");
+  if (mark) scrub(mark, () => mark.style.setProperty("--spin", `${(scrollY / 8) % 360}deg`));
 
   for (const el of document.querySelectorAll<HTMLElement>("[data-words]")) {
     const words = [...el.children] as HTMLElement[];

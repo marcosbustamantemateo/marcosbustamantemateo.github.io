@@ -2,6 +2,7 @@ import { ArrowUp, Cookie, FolderKanban, Github, Linkedin, Mail, Puzzle, Route, S
 import type { ReactNode } from "react";
 import { EMAIL, GITHUB, LINKEDIN, PATHS, type Lang } from "./config";
 import { copy } from "./copy";
+import { LogoBadge, LogoMark } from "./Logo";
 
 interface Props {
   lang: Lang;
@@ -21,8 +22,7 @@ export function Layout({ lang, page, children }: Props) {
       <a className="skip" href="#main">{t.skip}</a>
       <header className="top">
         <a className="mark" href={page === "home" ? "#top" : PATHS.home[lang]} aria-label="Marcos Bustamante">
-          <svg viewBox="0 0 48 52" aria-hidden="true"><path className="m-top" d="M24 2 46 13 24 24 2 13z" /><path className="m-left" d="M2 13l22 11v26L2 39z" /><path className="m-right" d="M46 13 24 24v26l22-11z" /></svg>
-          <span>MB</span>
+          <LogoMark />
         </a>
         <nav className="nav" aria-label={t.menu}>
           <ul>
@@ -41,8 +41,9 @@ export function Layout({ lang, page, children }: Props) {
 
       <footer className="foot">
         <div className="road" aria-hidden="true" data-scrub="enter">
+          <div className="sign"><LogoBadge /></div>
           <svg className="truck" viewBox="0 0 190 86">
-            <rect className="t-box" x="2" y="6" width="118" height="62" rx="4" /><text x="61" y="48" textAnchor="middle">MB</text>
+            <rect className="t-box" x="2" y="6" width="118" height="62" rx="4" /><LogoMark x={35} y={11} width={52} height={52} />
             <path className="t-cab" d="M124 24h34l24 24v20h-58z" /><path className="t-glass" d="M132 31h23l16 16h-39z" />
             {[34, 92, 152].map((cx) => <g key={cx} className="t-wheel"><circle cx={cx} cy="70" r="13" /><path d={`M${cx - 7} 70h14M${cx} 63v14`} /></g>)}
           </svg>
