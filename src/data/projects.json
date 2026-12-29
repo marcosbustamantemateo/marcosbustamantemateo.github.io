@@ -7,8 +7,8 @@
       "en": "Almazara Conectada 4.0"
     },
     "description": {
-      "es": "Del camión de aceituna a la cisterna de aceite, en un solo sistema. Poner en marcha una almazara pasó de unos dos meses a días, a veces horas.",
-      "en": "From the olive truck to the oil tanker, in a single system. Setting up a mill went from about two months to days, sometimes hours."
+      "es": "MES/MOM para almazaras, con trazabilidad de la recepción a la expedición. Puesta en marcha en días, a veces horas, en lugar de dos meses.",
+      "en": "MES/MOM for olive oil mills, with traceability from reception to dispatch. Commissioned in days, sometimes hours, instead of two months."
     },
     "tags": [
       {
@@ -32,12 +32,12 @@
     "id": "2",
     "art": "kiosk",
     "title": {
-      "es": "Quioscos para los socios",
-      "en": "Kiosks for members"
+      "es": "Implementación de quioscos virtuales en almazaras",
+      "en": "Virtual kiosks for olive oil mills"
     },
     "description": {
-      "es": "En la Cooperativa Santa Ana de Salar, los socios que llevan su aceituna tienen quioscos virtuales en la recepción.",
-      "en": "At the Santa Ana de Salar cooperative, members bringing in their olives have virtual kiosks at reception."
+      "es": "En la Cooperativa Santa Ana de Salar, los socios disponen de quioscos virtuales para la recepción de su aceituna.",
+      "en": "At the Santa Ana de Salar cooperative, members have virtual kiosks for the reception of their olives."
     },
     "tags": [
       {
@@ -65,8 +65,8 @@
       "en": "Plastic extrusion plants"
     },
     "description": {
-      "es": "Órdenes, bobinas y trazabilidad para fabricantes de plástico. El sistema de Plasgen, casi entero, y parte del de Tupersa.",
-      "en": "Orders, reels and traceability for plastic manufacturers. Almost all of the system at Plasgen, and part of the one at Tupersa."
+      "es": "Sistemas para fábricas tan conocidas como Plasgen y Tupersa: órdenes de fabricación, control de bobinas y trazabilidad.",
+      "en": "Systems for factories as well known as Plasgen and Tupersa: manufacturing orders, reel control and traceability."
     },
     "tags": [
       {
@@ -94,7 +94,7 @@
       "en": "Labels that print themselves"
     },
     "description": {
-      "es": "Etiquetado automático de los manojos de espárragos en Los Gallombares. Impresoras industriales y pistolas QR, también en almazaras y plantas de plástico.",
+      "es": "Etiquetado automático de los manojos de espárragos en Los Gallombares. Impresoras industriales y lectores QR, también en almazaras y plantas de plástico.",
       "en": "Automatic labelling of asparagus bundles at Los Gallombares. Industrial printers and QR scanners, also in olive oil mills and plastic plants."
     },
     "tags": [
@@ -123,8 +123,8 @@
       "en": "From operator to CEO"
     },
     "description": {
-      "es": "Cada rol ve lo suyo. El operario trabaja en la línea y la dirección decide con indicadores de productividad y trazabilidad completa, sacados de los mismos datos.",
-      "en": "Everyone sees what they need. Operators run the line, and management decides with productivity indicators and full traceability, all from the same data."
+      "es": "Un perfil para cada rol: ejecución en la línea para el operario e indicadores de productividad y trazabilidad para la dirección, sobre los mismos datos.",
+      "en": "A profile for each role: line execution for operators, and productivity indicators and traceability for management, on the same data."
     },
     "tags": [
       {
@@ -152,8 +152,8 @@
       "en": "Global financial planning"
     },
     "description": {
-      "es": "Para Mars, la de las chocolatinas. Sistemas internos con las previsiones de los próximos años, que conectan sus unidades de negocio de todo el mundo.",
-      "en": "For Mars, the chocolate maker. Internal planning and forecasting systems for the years ahead, connecting its business units around the world."
+      "es": "Sistemas internos de Mars para la previsión financiera a varios años, con sus unidades de negocio de todo el mundo conectadas.",
+      "en": "Internal systems at Mars for multi-year financial forecasting, connecting its business units around the world."
     },
     "tags": [
       {
@@ -177,12 +177,12 @@
     "id": "7",
     "art": "packaging",
     "title": {
-      "es": "Envases con nota",
-      "en": "Packaging, graded"
+      "es": "Clasificación de envases",
+      "en": "Packaging grading"
     },
     "description": {
-      "es": "También para Mars. Cada envase recibe una nota, de la A hacia abajo, según lo sostenible que es.",
-      "en": "Also for Mars. Each package gets a grade, from A downwards, based on how sustainable it is."
+      "es": "También para Mars: evaluación de la sostenibilidad de cada envase, con una calificación de la A hacia abajo.",
+      "en": "Also for Mars: a sustainability assessment of each package, graded from A downwards."
     },
     "tags": [
       {
@@ -206,12 +206,12 @@
     "id": "8",
     "art": "sealed",
     "title": {
-      "es": "Lo que no se puede enseñar",
-      "en": "What can't be shown"
+      "es": "Proyectos confidenciales",
+      "en": "Confidential projects"
     },
     "description": {
-      "es": "Hay más proyectos, protegidos por acuerdos de confidencialidad. Y si un trabajo tiene que salir con otra marca, también es posible.",
-      "en": "There are more projects, covered by confidentiality agreements. And if the work has to go out under another brand, that is possible too."
+      "es": "Otros desarrollos, protegidos por acuerdos de confidencialidad. También es posible trabajar en marca blanca.",
+      "en": "Other developments, covered by confidentiality agreements. White-label work is also possible."
     },
     "tags": [
       {

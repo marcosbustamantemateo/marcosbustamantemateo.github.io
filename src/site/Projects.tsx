@@ -110,9 +110,6 @@ const ART: Record<string, ReactNode> = {
 export function Projects({ lang, t }: { lang: Lang; t: Copy }) {
   return (
     <div id="projects">
-      <Mill t={t} />
-      <Plants lang={lang} t={t} />
-      <Extrusion t={t} />
       <section className="zone zone-light belt" aria-labelledby="projects-title" data-belt>
         <div className="belt-view">
           <h2 id="projects-title" className="wrap" data-r="left">{t.projectsTitle}</h2>
@@ -144,6 +141,9 @@ export function Projects({ lang, t }: { lang: Lang; t: Copy }) {
           <div className="belt-rollers" aria-hidden="true">{Array.from({ length: 28 }, (_, i) => <i key={i} />)}</div>
         </div>
       </section>
+      <Plants lang={lang} t={t} />
+      <Mill t={t} />
+      <Extrusion t={t} />
     </div>
   );
 }
