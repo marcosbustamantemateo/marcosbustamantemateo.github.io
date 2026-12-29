@@ -32,8 +32,8 @@ export function Layout({ lang, page, children }: Props) {
             })}
           </ul>
         </nav>
-        <a className="lang" data-lang={lang} href={PATHS[page === "notFound" ? "home" : page][other]} hrefLang={other} lang={other} aria-label={t.switchLangLabel} data-track="language_click" data-track-id={other}>
-          <span>ES</span><span>EN</span>
+        <a className="lang" data-lang={lang} href={PATHS[page === "notFound" ? "home" : page][other]} hrefLang={other} lang={other} aria-label={`ES EN: ${t.switchLangLabel}`} data-track="language_click" data-track-id={other}>
+          <span>ES</span> <span>EN</span>
         </a>
       </header>
 

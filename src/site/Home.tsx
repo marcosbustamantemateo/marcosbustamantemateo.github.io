@@ -33,9 +33,9 @@ function Story({ lang }: { lang: Lang }) {
         )}
       </p>
       <dl className="facts">
-        <div data-r="left"><Rocket /><dt>{t.facts.experience}</dt><dd data-count>{experience}</dd></div>
-        <div data-r="up"><Package /><dt>{t.facts.projects}</dt><dd data-count>{projects}</dd></div>
-        <div data-r="right"><MapPin /><dt>{t.facts.location}</dt><dd>{content.about.location[lang]}</dd></div>
+        <div data-r="left"><dt><Rocket /><span>{t.facts.experience}</span></dt><dd data-count>{experience}</dd></div>
+        <div data-r="up"><dt><Package /><span>{t.facts.projects}</span></dt><dd data-count>{projects}</dd></div>
+        <div data-r="right"><dt><MapPin /><span>{t.facts.location}</span></dt><dd>{content.about.location[lang]}</dd></div>
       </dl>
     </div>
   );
