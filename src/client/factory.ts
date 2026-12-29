@@ -10,7 +10,7 @@ const PALLET_X = 7.75;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const bounce = (t: number) => (t >= 1 ? 1 : 1 - Math.cos(t * 9) * Math.exp(-t * 5.2));
 
-interface Texts { stations: Record<StationId, string>; broken: string; fixed: string; running: string; paused: string; pause: string; play: string }
+interface Texts { stations: Record<StationId, string>; broken: string; fixed: string; painted: string[]; running: string; paused: string; pause: string; play: string }
 
 export function setupFactory(root: HTMLElement) {
   const canvas = root.querySelector("canvas")!, ctx = canvas.getContext("2d");
@@ -263,6 +263,7 @@ export function setupFactory(root: HTMLElement) {
   const swatches = [...root.querySelectorAll<HTMLButtonElement>("[data-color]")];
   for (const swatch of swatches) swatch.addEventListener("click", () => {
     line.color = Number(swatch.dataset.color); bumps.paint = 1;
+    tell(texts.painted[line.color]);
     for (const s of swatches) s.setAttribute("aria-pressed", String(s === swatch));
     if (still) draw();
   });

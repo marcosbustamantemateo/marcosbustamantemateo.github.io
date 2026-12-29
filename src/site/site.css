@@ -136,14 +136,15 @@ h1 { container-type: inline-size; }
 .desk-keys [aria-pressed="true"] { background: var(--red); color: var(--ink); }
 .desk-keys [aria-pressed="true"]:hover { background: var(--red); }
 .desk-keys [aria-pressed="true"]::after { background: var(--ink); }
-.desk-colors { display: grid; gap: 0.3rem; }
+.desk-colors { display: grid; grid-template-columns: repeat(3, auto); justify-items: center; gap: 0.35rem 0.55rem; }
+.desk-colors span { grid-column: 1 / -1; font-size: 0.875rem; }
 .desk .desk-colors button { width: 1.5rem; height: 1.5rem; border: 2px solid var(--ink); border-radius: 50%; background: var(--blue); }
-.desk .desk-colors button:nth-child(2) { background: var(--red); }
-.desk .desk-colors button:nth-child(3) { background: var(--mint); }
+.desk .desk-colors [data-color="1"] { background: var(--red); }
+.desk .desk-colors [data-color="2"] { background: var(--mint); }
 .desk .desk-colors [aria-pressed="true"] { border-color: var(--white); }
 /* Se ven pequeños, pero la zona que se pulsa es mayor. */
 .desk-colors button, .desk-run button { position: relative; }
-.desk-colors button::after { content: ""; position: absolute; inset: -0.15rem -0.7rem; }
+.desk-colors button::after { content: ""; position: absolute; inset: -0.5rem -0.27rem; }
 .desk-run { display: grid; gap: 0.35rem; }
 .desk-run button { width: 2.75rem; height: 1.85rem; }
 .desk-run [data-run] .lucide-play, .desk-run .is-stopped .lucide-pause { display: none; }
@@ -562,9 +563,9 @@ textarea::placeholder { color: #625f80; opacity: 1; }
   .is-ready .desk { transform: none; }
   .hero { min-height: 0; justify-content: space-between; }
   .desk { flex-wrap: wrap; justify-content: center; width: max-content; max-width: calc(100% - 1.2rem); }
-  .desk-colors { grid-auto-flow: column; } .desk-run { grid-auto-flow: column; }
+  .desk-run { grid-auto-flow: column; }
   .desk .desk-colors button { width: 2rem; height: 2rem; }
-  .desk-colors { gap: 0.75rem; } .desk-colors button::after { inset: -0.5rem; }
+  .desk-colors { gap: 0.3rem 0.75rem; } .desk-colors button::after { inset: -0.5rem -0.35rem; }
   .desk-run button { height: 2.75rem; }
   .flow-head, .order-grid, .mill-head, .plants > .wrap { grid-template-columns: minmax(0, 1fr); }
   .mill-plant canvas { height: 58vw; }
@@ -597,7 +598,7 @@ textarea::placeholder { color: #625f80; opacity: 1; }
   .desk-keys button { min-width: 0; width: calc((100vw - 4rem) / 5); padding-inline: 0; font-size: 0.75rem; }
   .desk-keys button::after { right: 0.3rem; top: 0.3rem; }
   .kpi-oee svg { width: 2.6rem; } .kpi-oee { min-width: 6.9rem !important; column-gap: 0.4rem; }
-  .desk-kpi { gap: 0.4rem; padding: 0; } .desk-kpi dd { font-size: 1.05rem; } .desk-kpi div { min-width: 2.8rem; }
+  .desk-kpi { gap: 0.9rem; padding: 0; } .desk-kpi dd { font-size: 1.05rem; } .desk-kpi div { min-width: 2.8rem; }
   .flow h3 { font-size: 1.3rem; }
   .pit-filters { flex-wrap: nowrap; margin-inline: -1.25rem; padding: 0.2rem 1.25rem; overflow-x: auto; scrollbar-width: none; }
   .pit-filters button { flex: none; }

@@ -39,7 +39,8 @@ export function Hero({ lang, t }: { lang: Lang; t: Copy }) {
               );
             })}
           </div>
-          <div className="desk-colors" role="group" aria-label={plant.color}>
+          <div className="desk-colors" role="group" aria-labelledby="desk-color">
+            <span id="desk-color">{plant.color}</span>
             {plant.colors.map((name, i) => (
               <button key={name} type="button" data-color={i} aria-pressed={i === 0} aria-label={name} title={name} />
             ))}
