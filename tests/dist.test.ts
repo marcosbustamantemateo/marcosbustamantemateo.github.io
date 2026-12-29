@@ -72,7 +72,7 @@ test("cada enlace que se repetía está una sola vez, y los de contacto llevan i
 test("cada opción del formulario enseña su icono en la caja", () => {
   const page = html("/");
   const css = readFileSync("src/site/site.css", "utf8");
-  const kinds = [...page.matchAll(/name="kind" value="(\w+)"/g)].map((m) => m[1]);
+  const kinds = [...page.matchAll(/<input[^>]+type="radio"[^>]*>/g)].map((m) => attributes(m[0], "value")[0]);
   assert.equal(kinds.length, 6);
   for (const kind of kinds) assert.ok(css.includes(`[data-kind="${kind}"] .p-sticker [data-kind="${kind}"]`), kind);
 });
