@@ -1,4 +1,4 @@
-import { Factory, MapPin, Package, Rocket, UsersRound } from "lucide-react";
+import { BrainCircuit, Cloud, Factory, Handshake, MapPin, Rocket, UsersRound } from "lucide-react";
 import type { Lang } from "./config";
 import { content, groupByEmployer } from "./content";
 import { copy } from "./copy";
@@ -15,14 +15,13 @@ const STORY_ICONS: Record<string, React.ReactNode> = {
   factory: <Factory />,
   team: <UsersRound />,
   siemens: <BrandIcon id="siemens" />,
-  dotnet: <BrandIcon id="dotnet" />,
-  azure: <BrandIcon id="microsoftazure" />,
+  cloud: <Cloud />,
+  ai: <BrainCircuit />,
 };
 
 /** La historia en una frase: las palabras se encienden al bajar y se apagan al subir (src/client/motion.ts). */
 function Story({ lang }: { lang: Lang }) {
   const t = copy[lang];
-  const { experience, projects } = content.heroStats.displayFormat;
   return (
     <div className="story wrap">
       <p data-words>
@@ -33,8 +32,8 @@ function Story({ lang }: { lang: Lang }) {
         )}
       </p>
       <dl className="facts">
-        <div data-r="left"><dt><Rocket /><span>{t.facts.experience}</span></dt><dd data-count>{experience}</dd></div>
-        <div data-r="up"><dt><Package /><span>{t.facts.projects}</span></dt><dd data-count>{projects}</dd></div>
+        <div data-r="left"><dt><Rocket /><span>{t.facts.experience}</span></dt><dd data-count>{content.heroStats.displayFormat.experience}</dd></div>
+        <div data-r="up"><dt><Handshake /><span>{t.facts.clients}</span></dt><dd data-count>{content.clients.length}</dd></div>
         <div data-r="right"><dt><MapPin /><span>{t.facts.location}</span></dt><dd>{content.about.location[lang]}</dd></div>
       </dl>
     </div>

@@ -9,15 +9,17 @@ const PORTUGAL = "M58 154L68 146L85 140L92 147L87 157L91 163L103 158L130 161L140
 
 const ICONS: Record<string, LucideIcon> = { oil: Droplets, plastic: Cylinder, field: Sprout };
 /** Cada planta en el mapa: a quién pertenece, dónde está y hacia qué lado va su nombre. */
-const PINS: { client: string; name: string; x: number; y: number; left?: boolean }[] = [
+const PINS: { client: string; name: string; x: number; y: number; left?: boolean; below?: boolean }[] = [
   { client: "tupersa", name: "Zaragoza", x: 473, y: 177 },
   { client: "de-prado", name: "Évora", x: 103, y: 383, left: true },
   { client: "de-prado", name: "Beja", x: 106, y: 420, left: true },
   { client: "plasgen", name: "Écija", x: 251, y: 451, left: true },
   { client: "los-gallombares", name: "Láchar", x: 316, y: 474 },
+  // Está al lado de Láchar: cuelga hacia el mar para no taparlo.
+  { client: "santa-ana-de-salar", name: "Salar", x: 303, y: 478, below: true },
 ];
 
-/** Las plantas en las que ha trabajado. Los marcadores caen en el mapa al bajar la página y se levantan al subir. */
+/** Las plantas que usan este software. Los marcadores caen en el mapa al bajar la página y se levantan al subir. */
 export function Plants({ lang, t }: { lang: Lang; t: Copy }) {
   const icon = (client: string) => ICONS[content.clients.find((c) => c.id === client)!.icon];
   return (
@@ -48,8 +50,8 @@ export function Plants({ lang, t }: { lang: Lang; t: Copy }) {
               <g key={p.name} className={`pin is-${kind}`} data-pin={p.client} transform={`translate(${p.x} ${p.y})`}>
                 <ellipse className="pin-shade" rx="9" ry="4" />
                 <g className="pin-drop">
-                  <path d="M0 0C-7-14-19-21-19-37a19 19 0 0 1 38 0C19-21 7-14 0 0z" /><Icon x={-11} y={-48} width={22} height={22} />
-                  <text x={p.left ? -27 : 27} y="-29" textAnchor={p.left ? "end" : "start"}>{p.name}</text>
+                  <path d={p.below ? "M0 0C-7 14-19 21-19 37a19 19 0 0 0 38 0C19 21 7 14 0 0z" : "M0 0C-7-14-19-21-19-37a19 19 0 0 1 38 0C19-21 7-14 0 0z"} /><Icon x={-11} y={p.below ? 26 : -48} width={22} height={22} />
+                  <text x={p.left ? -27 : 27} y={p.below ? 45 : -29} textAnchor={p.left ? "end" : "start"}>{p.name}</text>
                 </g>
               </g>
             );

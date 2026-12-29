@@ -25,7 +25,7 @@ interface Row {
   kind: "now" | "work" | "study";
   logo: ReactNode;
   /** Del más antiguo al más reciente: cada uno sube un escalón. */
-  steps: { id: string; title: string; dates: Period; text: string }[];
+  steps: { id: string; title: string; dates: Period; text: string; tech?: string[] }[];
   tech: string[];
 }
 
@@ -93,7 +93,7 @@ export function CareerBoard({ employers, lang, t }: { employers: Employer[]; lan
                   <span className="row-logo">{row.logo}</span>
                   <span className="row-name">{row.name}<small>{formatPeriod(row.dates, lang)}</small></span>
                   <span className="row-track" aria-hidden="true">
-                    <svg width="100%" height={HEIGHT}>{grid}</svg>
+                    <svg width="100%" height={HEIGHT}>{r ? <use href="#board-grid" /> : <g id="board-grid">{grid}</g>}</svg>
                     <svg className="row-bars" width="100%" height={HEIGHT}>
                       {row.steps.map((step, i) => {
                         // Los puestos se solapan un mes en los datos: cada uno acaba donde empieza el siguiente.
@@ -118,11 +118,12 @@ export function CareerBoard({ employers, lang, t }: { employers: Employer[]; lan
                           <h4>{step.title}</h4>
                           <p className="dates">{formatPeriod(step.dates, lang)}</p>
                           <p>{step.text}</p>
+                          {step.tech && <TechList names={step.tech} className="tech tech-chips" />}
                         </li>
                       );
                     })}
                   </ol>
-                  <TechList names={row.tech} className="tech tech-chips" />
+                  {row.kind !== "study" && <TechList names={row.tech} className="tech tech-chips" />}
                 </div>
               </div>
             </li>

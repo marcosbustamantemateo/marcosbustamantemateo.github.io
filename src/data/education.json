@@ -16,7 +16,9 @@
     },
     "technologies": [
       "Angular",
-      "TypeScript"
+      "TypeScript",
+      "HTML",
+      "CSS"
     ],
     "order": 1
   },
@@ -36,10 +38,11 @@
       "en": "Two weeks of practice with C#, ASP.NET, Entity Framework, LINQ and SQL Server."
     },
     "technologies": [
+      "C#",
       "ASP.NET",
-      "Team Foundation Server (TFS)",
       "Entity Framework",
-      "C#"
+      "Microsoft SQL Server",
+      "Team Foundation Server (TFS)"
     ],
     "order": 2
   },

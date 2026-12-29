@@ -1,20 +1,20 @@
 {
   "name": "Marcos Bustamante",
   "title": {
-    "es": "Desarrollador senior .NET especializado en Industria 4.0",
-    "en": "Senior .NET developer specialised in Industry 4.0"
+    "es": "Desarrollador de software senior",
+    "en": "Senior software developer"
   },
   "subtitle": {
-    "es": "Desarrollo el software con el que fábricas y empresas trabajan cada día.",
-    "en": "I build the software that factories and companies run on every day."
+    "es": "Software a medida para cualquier sistema, de una web a una fábrica entera.",
+    "en": "Custom software for any system, from a website to an entire factory."
   },
   "description": {
-    "es": "Desarrollo software desde 2018, sobre todo con .NET y C#, y mi especialidad es la Industria 4.0. En Ansotec pasé tres años con sistemas MES/MOM, el software que planifica, registra y traza lo que ocurre en una fábrica. Diseñé la arquitectura de Almazara Conectada 4.0, que usan productores de aceite como Grupo De Prado, y trabajé para fabricantes de plástico como Plasgen y Tupersa. Entré como desarrollador y acabé como responsable técnico del departamento.\n\nAhora trabajo en Siemens, sobre todo para Mars: planificación financiera a nivel mundial y sostenibilidad, con .NET, Python y JavaScript sobre Azure. Hablo directamente con los clientes, en español o en inglés, para concretar requisitos y estimar plazos.",
-    "en": "I have been building software since 2018, mostly with .NET and C#, and Industry 4.0 is my speciality. I spent three years at Ansotec on MES/MOM systems, the software that schedules, records and traces what happens in a factory. I designed the architecture of Almazara Conectada 4.0, used by olive oil producers such as Grupo De Prado, and worked for plastic manufacturers such as Plasgen and Tupersa. I joined as a developer and left as the department's technical lead.\n\nToday I work at Siemens, mostly for Mars: worldwide financial planning and sustainability, with .NET, Python and JavaScript on Azure. I talk directly with clients, in Spanish or English, to pin down requirements and estimate timelines."
+    "es": "Desarrollador de software desde 2018, en todo tipo de sistemas y con especialidad en Industria 4.0. Tres años en Ansotec con sistemas MES/MOM, el software que planifica, registra y traza lo que ocurre en una fábrica: de desarrollador a responsable técnico del departamento. Arquitectura y desarrollo principal de Almazara Conectada 4.0, con la que poner en marcha una almazara pasó de unos dos meses a pocos días, a veces horas. La usan Grupo De Prado, Aceites de Oliva del Sur y la Cooperativa Santa Ana de Salar, entre otros. También sistemas para fabricantes de plástico por extrusión, como Plasgen y Tupersa.\n\nEn la actualidad, software de distinta índole en Siemens, sobre todo en la nube, y especialización en inteligencia artificial, con varios cursos y certificaciones de la propia empresa. Trato directo con los clientes, en español o en inglés, para concretar requisitos y estimar plazos.",
+    "en": "Software developer since 2018, across all kinds of systems and specialised in Industry 4.0. Three years at Ansotec on MES/MOM systems, the software that schedules, records and traces what happens in a factory: from developer to the department's technical lead. Architecture and main development of Almazara Conectada 4.0, which cut the time to set up an olive oil mill from about two months to a few days, sometimes hours. Its users include Grupo De Prado, Aceites de Oliva del Sur and the Santa Ana de Salar cooperative. Also systems for plastic extrusion manufacturers such as Plasgen and Tupersa.\n\nCurrently building software of many kinds at Siemens, mostly in the cloud, and specialising in artificial intelligence, with several of the company's own courses and certifications. Direct contact with clients, in Spanish or English, to pin down requirements and estimate timelines."
   },
   "commitment": {
-    "es": "Escribo código eficiente que el siguiente equipo pueda entender y mantener.",
-    "en": "I write efficient code that the next team can understand and maintain."
+    "es": "Código eficiente que el siguiente equipo pueda entender y mantener.",
+    "en": "Efficient code that the next team can understand and maintain."
   },
   "location": {
     "es": "España",

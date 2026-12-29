@@ -1,18 +1,41 @@
-import { Factory, Globe, Languages, Leaf, Lock, PackagePlus, Send, Tag, TrendingUp, type LucideIcon } from "lucide-react";
+import { DraftingCompass, Droplets, Factory, Globe, Languages, Leaf, Lock, PackagePlus, Send, Tag, TrendingUp, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Lang } from "./config";
 import { content } from "./content";
 import type { Copy } from "./copy";
 import { TechIcon, isWordmark } from "./icons";
+import { Extrusion } from "./Extrusion";
 import { Mill } from "./Mill";
 import { Plants } from "./Plants";
 
-const TAG_ICONS: Record<string, LucideIcon> = { factory: Factory, globe: Globe, languages: Languages, leaf: Leaf, lock: Lock, tag: Tag, trend: TrendingUp };
+const TAG_ICONS: Record<string, LucideIcon> = { factory: Factory, blueprint: DraftingCompass, drop: Droplets, globe: Globe, languages: Languages, leaf: Leaf, lock: Lock, tag: Tag, trend: TrendingUp };
 
 const BRAND_TAGS: Record<string, string> = { siemens: "Siemens", zebra: "Zebra", powerbi: "Microsoft Power BI" };
 
 /** Dibujos propios: del trabajo para clientes no se enseña ninguna pantalla real. */
 const ART: Record<string, ReactNode> = {
+  mill: (
+    <svg viewBox="0 0 320 180">
+      <path className="d-line" d="M0 160h320" />
+      <path className="d-yellow" d="M14 52h76l-20 40H34z" /><g className="a-drip">{[30, 44, 58, 72].map((x, i) => <circle key={x} className="d-green" cx={x} cy={i % 2 ? 42 : 36} r="7" />)}</g>
+      <path className="d-ink" d="M44 92h16v18H44zM30 142h10v18H30zM196 128h40v10h-40z" />
+      <rect className="d-red" x="24" y="110" width="58" height="32" rx="5" /><path className="d-ink" d="M82 120h16v12H82z" />
+      <rect className="d-blue" x="98" y="104" width="98" height="44" rx="8" /><circle className="d-paper" cx="124" cy="126" r="12" /><circle className="d-paper" cx="170" cy="126" r="12" />
+      <path className="d-line" d="M124 114v24M112 126h24M170 114v24M158 126h24" />
+      <path className="d-paper" d="M236 48q34-22 68 0v112h-68z" /><path className="d-yellow a-fill" d="M250 74h40v72h-40z" /><path className="d-line" d="M250 74h40v72h-40z" />
+      <path className="d-yellow a-node" d="M216 62c10 14 14 20 14 27a14 14 0 0 1-28 0c0-7 4-13 14-27z" />
+    </svg>
+  ),
+  kiosk: (
+    <svg viewBox="0 0 320 180">
+      <path className="d-line" d="M0 160h320" />
+      <path className="d-ink" d="M56 118h36v42H56z" /><rect className="d-blue" x="20" y="18" width="108" height="100" rx="10" /><rect className="d-paper" x="32" y="30" width="84" height="58" rx="4" />
+      <path className="d-green a-node" d="M52 44c0-7 8-10 18-10 0 9-6 14-18 10z" /><path className="d-line" d="M78 42h28M44 60h62M44 72h40" /><rect className="d-red" x="44" y="98" width="60" height="9" rx="3" />
+      <g className="a-label"><path className="d-paper" d="M50 104h48v40l-8-5-8 5-8-5-8 5-8-5-8 5z" /><path className="d-line" d="M58 114h32M58 124h22" /></g>
+      <path className="d-green" d="M144 160v-22a21 21 0 0 1 42 0v22z" /><circle className="d-peach" cx="165" cy="102" r="15" /><path className="d-yellow" d="M142 98c6-3 8-4 9-8a15 15 0 0 1 28 0c1 4 3 5 9 8z" />
+      <g><path className="d-yellow" d="M204 90h72v44h-72z" /><path className="d-green" d="M208 90c4-16 16-16 20-8 6-12 20-10 22 0 8-8 20-4 22 8z" /><path className="d-red" d="M280 98h18l12 18v18h-30z" /><circle className="d-ink" cx="224" cy="146" r="14" /><circle className="d-ink" cx="290" cy="146" r="14" /></g>
+    </svg>
+  ),
   extrusion: (
     <svg viewBox="0 0 320 180">
       <path className="d-line" d="M0 160h320" />
@@ -83,12 +106,13 @@ const ART: Record<string, ReactNode> = {
   ),
 };
 
-/** Primero la almazara, que se maneja. Después, los demás trabajos sobre una cinta que avanza al bajar la página y retrocede al subir. */
+/** Primero las maquetas, que se manejan. Después, los trabajos sobre una cinta que avanza al bajar la página y retrocede al subir. */
 export function Projects({ lang, t }: { lang: Lang; t: Copy }) {
   return (
     <div id="projects">
       <Mill t={t} />
       <Plants lang={lang} t={t} />
+      <Extrusion t={t} />
       <section className="zone zone-light belt" aria-labelledby="projects-title" data-belt>
         <div className="belt-view">
           <h2 id="projects-title" className="wrap" data-r="left">{t.projectsTitle}</h2>

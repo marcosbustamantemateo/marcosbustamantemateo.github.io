@@ -1,14 +1,72 @@
 [
   {
     "id": "1",
+    "art": "mill",
+    "title": {
+      "es": "Almazara Conectada 4.0",
+      "en": "Almazara Conectada 4.0"
+    },
+    "description": {
+      "es": "Del camión de aceituna a la cisterna de aceite, en un solo sistema. Poner en marcha una almazara pasó de unos dos meses a días, a veces horas.",
+      "en": "From the olive truck to the oil tanker, in a single system. Setting up a mill went from about two months to days, sometimes hours."
+    },
+    "tags": [
+      {
+        "icon": "factory",
+        "text": {
+          "es": "Ansotec",
+          "en": "Ansotec"
+        }
+      },
+      {
+        "icon": "blueprint",
+        "text": {
+          "es": "Arquitectura y desarrollo principal",
+          "en": "Architecture and main development"
+        }
+      }
+    ],
+    "order": 1
+  },
+  {
+    "id": "2",
+    "art": "kiosk",
+    "title": {
+      "es": "Quioscos para los socios",
+      "en": "Kiosks for members"
+    },
+    "description": {
+      "es": "En la Cooperativa Santa Ana de Salar, los socios que llevan su aceituna tienen quioscos virtuales en la recepción.",
+      "en": "At the Santa Ana de Salar cooperative, members bringing in their olives have virtual kiosks at reception."
+    },
+    "tags": [
+      {
+        "icon": "factory",
+        "text": {
+          "es": "Ansotec",
+          "en": "Ansotec"
+        }
+      },
+      {
+        "icon": "drop",
+        "text": {
+          "es": "Almazara",
+          "en": "Olive oil mill"
+        }
+      }
+    ],
+    "order": 2
+  },
+  {
+    "id": "3",
     "art": "extrusion",
     "title": {
       "es": "Plantas de extrusión de plástico",
       "en": "Plastic extrusion plants"
     },
     "description": {
-      "es": "Mi especialidad en Ansotec. El sistema de Plasgen lo hice casi entero yo, y también trabajé en el de Tupersa.",
-      "en": "My speciality at Ansotec. I built almost all of the system at Plasgen, and also worked on the one at Tupersa."
+      "es": "Órdenes, bobinas y trazabilidad para fabricantes de plástico. El sistema de Plasgen, casi entero, y parte del de Tupersa.",
+      "en": "Orders, reels and traceability for plastic manufacturers. Almost all of the system at Plasgen, and part of the one at Tupersa."
     },
     "tags": [
       {
@@ -26,18 +84,18 @@
         }
       }
     ],
-    "order": 1
+    "order": 3
   },
   {
-    "id": "2",
+    "id": "4",
     "art": "labels",
     "title": {
       "es": "Etiquetas que salen solas",
       "en": "Labels that print themselves"
     },
     "description": {
-      "es": "En Los Gallombares automaticé el etiquetado de los manojos de espárragos. Impresoras industriales y pistolas QR, también en almazaras y plantas de plástico.",
-      "en": "At Los Gallombares I automated the labelling of asparagus bundles. Industrial printers and QR scanners, also in olive oil mills and plastic plants."
+      "es": "Etiquetado automático de los manojos de espárragos en Los Gallombares. Impresoras industriales y pistolas QR, también en almazaras y plantas de plástico.",
+      "en": "Automatic labelling of asparagus bundles at Los Gallombares. Industrial printers and QR scanners, also in olive oil mills and plastic plants."
     },
     "tags": [
       {
@@ -55,10 +113,10 @@
         }
       }
     ],
-    "order": 2
+    "order": 4
   },
   {
-    "id": "3",
+    "id": "5",
     "art": "board",
     "title": {
       "es": "Del operario al CEO",
@@ -84,18 +142,18 @@
         }
       }
     ],
-    "order": 3
+    "order": 5
   },
   {
-    "id": "4",
+    "id": "6",
     "art": "forecast",
     "title": {
       "es": "Planificación financiera global",
       "en": "Global financial planning"
     },
     "description": {
-      "es": "Para Mars, la de las chocolatinas: sistemas internos con las previsiones de los próximos años, que conectan sus unidades de negocio de todo el mundo.",
-      "en": "For Mars, the chocolate maker: internal planning and forecasting systems for the years ahead, connecting its business units around the world."
+      "es": "Para Mars, la de las chocolatinas. Sistemas internos con las previsiones de los próximos años, que conectan sus unidades de negocio de todo el mundo.",
+      "en": "For Mars, the chocolate maker. Internal planning and forecasting systems for the years ahead, connecting its business units around the world."
     },
     "tags": [
       {
@@ -113,18 +171,18 @@
         }
       }
     ],
-    "order": 4
+    "order": 6
   },
   {
-    "id": "5",
+    "id": "7",
     "art": "packaging",
     "title": {
       "es": "Envases con nota",
       "en": "Packaging, graded"
     },
     "description": {
-      "es": "También para Mars: cada envase recibe una nota, de la A hacia abajo, según lo sostenible que es.",
-      "en": "Also for Mars: each package gets a grade, from A downwards, based on how sustainable it is."
+      "es": "También para Mars. Cada envase recibe una nota, de la A hacia abajo, según lo sostenible que es.",
+      "en": "Also for Mars. Each package gets a grade, from A downwards, based on how sustainable it is."
     },
     "tags": [
       {
@@ -142,18 +200,18 @@
         }
       }
     ],
-    "order": 5
+    "order": 7
   },
   {
-    "id": "6",
+    "id": "8",
     "art": "sealed",
     "title": {
-      "es": "Lo que no puedo enseñar",
-      "en": "What I can't show you"
+      "es": "Lo que no se puede enseñar",
+      "en": "What can't be shown"
     },
     "description": {
-      "es": "Hay muchos más proyectos, protegidos por los acuerdos de confidencialidad que firmo con cada cliente. Y si prefieres que salga con tu marca, también trabajo así.",
-      "en": "There are many more projects, covered by the confidentiality agreements I sign with clients. And if you would rather release it under your own brand, I work that way too."
+      "es": "Hay más proyectos, protegidos por acuerdos de confidencialidad. Y si un trabajo tiene que salir con otra marca, también es posible.",
+      "en": "There are more projects, covered by confidentiality agreements. And if the work has to go out under another brand, that is possible too."
     },
     "tags": [
       {
@@ -171,6 +229,6 @@
         }
       }
     ],
-    "order": 6
+    "order": 8
   }
 ]

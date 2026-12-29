@@ -12,8 +12,8 @@
       "en": "10/2023 – Present 3 years and 2 months"
     },
     "description": {
-      "es": "Trabajo sobre todo para Mars, en sus sistemas internos de planificación financiera: previsiones y presupuestos de los próximos años, con unidades de negocio de todo el mundo conectadas. También en proyectos de sostenibilidad, como la clasificación de envases. Trato en inglés con los product owners de cada región. Desarrollo en .NET, Python y JavaScript, y despliego con Docker en Azure. Entré en Innovation Strategies, una empresa de Siemens que hoy ya es Siemens.",
-      "en": "I work mostly for Mars, on its internal financial planning and forecasting systems: budgets and forecasts for the years ahead, connecting business units around the world. I also work on sustainability projects, such as packaging grading. I deal in English with product owners in each region. I develop in .NET, Python and JavaScript, and deploy with Docker on Azure. I joined Innovation Strategies, a Siemens company that is now simply Siemens."
+      "es": "Software de distinta índole, sobre todo en la nube. Entre otros, sistemas internos de planificación financiera para Mars, con unidades de negocio de todo el mundo conectadas, y proyectos de sostenibilidad como la clasificación de envases. Trato en inglés con los product owners de cada región. Especialización en inteligencia artificial, con varios cursos y certificaciones de Siemens. La incorporación fue en Innovation Strategies, una empresa de Siemens que hoy ya es Siemens.",
+      "en": "Software of many kinds, mostly in the cloud. Among others, internal financial planning systems for Mars, connecting business units around the world, and sustainability projects such as packaging grading. Contact in English with product owners in each region. Specialising in artificial intelligence, with several Siemens courses and certifications. Joined through Innovation Strategies, a Siemens company that is now simply Siemens."
     },
     "technologies": [
       "C#",
@@ -46,8 +46,8 @@
       "en": "01/2023 – 10/2023 9 months"
     },
     "description": {
-      "es": "Supervisé los nuevos desarrollos, diseñé arquitecturas orientadas a microservicios y organicé al equipo a nivel técnico.",
-      "en": "I supervised new development, designed microservice-oriented architectures and organised the team's technical work."
+      "es": "Al frente del equipo técnico: supervisión de los nuevos desarrollos, diseño de arquitecturas orientadas a microservicios y organización del trabajo.",
+      "en": "Leading the technical team: supervision of new development, design of microservice-oriented architectures and organisation of the work."
     },
     "technologies": [
       "MES/MOM",
@@ -77,8 +77,8 @@
       "en": "01/2022 – 02/2023 1 year and 1 month"
     },
     "description": {
-      "es": "Llevé proyectos a medida de principio a fin, de los requisitos a la puesta en producción, sobre todo para fabricantes de plástico por extrusión. Integré equipos Siemens y Rockwell con los protocolos OPC y Modbus, y las impresoras industriales y lectores Zebra que etiquetan y leen en planta.",
-      "en": "I took custom projects from start to finish, from requirements to go-live, mostly for plastic extrusion manufacturers. I integrated Siemens and Rockwell equipment over the OPC and Modbus protocols, and the Zebra industrial printers and scanners used to label and read on the shop floor."
+      "es": "Proyectos a medida de principio a fin, de los requisitos a la puesta en producción, para almazaras y fabricantes de plástico por extrusión. Integración de equipos Siemens y Rockwell con los protocolos OPC y Modbus, y de las impresoras industriales y lectores Zebra que etiquetan y leen en planta.",
+      "en": "Custom projects from start to finish, from requirements to go-live, for olive oil mills and plastic extrusion manufacturers. Integration of Siemens and Rockwell equipment over the OPC and Modbus protocols, and of the Zebra industrial printers and scanners used to label and read on the shop floor."
     },
     "technologies": [
       "MES/MOM",
@@ -108,8 +108,8 @@
       "en": "09/2020 – 01/2022 1 year and 4 months"
     },
     "description": {
-      "es": "Diseñé la arquitectura de Almazara Conectada 4.0 y fui su desarrollador principal: un MES con el que una almazara se configura en lugar de programarse. También adapté el MES/MOM propio de Ansotec a otras fábricas: órdenes de fabricación, integración con ERP, trazabilidad y genealogía, calidad, energía, mantenimiento, recetas (batch), OEE e indicadores en Power BI, con un rol para cada persona, del operario al director general.",
-      "en": "I designed the architecture of Almazara Conectada 4.0 and was its main developer: an MES that lets an olive oil mill be configured instead of programmed. I also adapted Ansotec's own MES/MOM to other factories: manufacturing orders, ERP integration, traceability and genealogy, quality, energy, maintenance, batch recipes, OEE and Power BI indicators, with a role for everyone from operator to CEO."
+      "es": "Arquitectura y desarrollo principal de Almazara Conectada 4.0, un MES con el que una almazara se configura en lugar de programarse: de unos dos meses de puesta en marcha a pocos días, a veces horas. Adaptación del MES/MOM propio de Ansotec a otras fábricas: órdenes de fabricación, integración con ERP, trazabilidad y genealogía, calidad, energía, mantenimiento, recetas (batch), OEE e indicadores en Power BI, con un rol para cada persona, del operario al director general.",
+      "en": "Architecture and main development of Almazara Conectada 4.0, an MES that lets an olive oil mill be configured instead of programmed: from about two months of set-up to a few days, sometimes hours. Adaptation of Ansotec's own MES/MOM to other factories: manufacturing orders, ERP integration, traceability and genealogy, quality, energy, maintenance, batch recipes, OEE and Power BI indicators, with a role for everyone from operator to CEO."
     },
     "technologies": [
       "MES/MOM",

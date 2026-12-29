@@ -13,16 +13,14 @@ setupConsent(byId("cookies")!, byId("cookies-change")!);
 
 const plant = find("[data-plant]");
 if (plant) void import("./factory").then(({ setupFactory }) => setupFactory(plant));
-const mill = find("[data-mill]");
-if (mill) {
-  // Se carga cuando falta poco para verla.
-  const near = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    near.disconnect();
-    void import("./almazara").then(({ setupMill }) => setupMill(mill));
-  }, { rootMargin: "120% 0px" });
-  near.observe(mill);
+/** Cada maqueta se carga cuando falta poco para verla. */
+function whenNear(el: HTMLElement | null, load: (el: HTMLElement) => void) {
+  if (!el) return;
+  const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); load(el); } }, { rootMargin: "120% 0px" });
+  near.observe(el);
 }
+whenNear(find("[data-mill]"), (el) => void import("./almazara").then(({ setupMill }) => setupMill(el)));
+whenNear(find("[data-extrusion]"), (el) => void import("./extrusora").then(({ setupExtrusion }) => setupExtrusion(el)));
 
 setupMotion();
 const career = byId("experience");
