@@ -59,3 +59,12 @@ test("la portada se mantiene ligera", () => {
 test("se publica lo que GitHub Pages necesita", () => {
   for (const file of ["CNAME", ".nojekyll", "robots.txt", "sitemap.xml"]) assert.ok(existsSync(`dist/${file}`), file);
 });
+
+test("cada enlace que se repetía está una sola vez, y los de contacto llevan icono", () => {
+  for (const [path, privacy] of [["/", "/privacidad/"], ["/en/", "/en/privacy/"]]) {
+    const page = html(path);
+    assert.equal(page.split(`href="${privacy}"`).length - 1, 1);
+    assert.doesNotMatch(page, /Ver el código|Hecho con|View the code|Built with/i);
+    for (const link of page.match(/<a [^>]*href="(?:mailto:|https:\/\/www\.linkedin|https:\/\/github)[^]*?<\/a>/g)!) assert.match(link, /<svg/);
+  }
+});

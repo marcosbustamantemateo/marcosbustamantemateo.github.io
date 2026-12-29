@@ -9,7 +9,7 @@ export const CSP = [
   "style-src 'self'",
   "font-src 'self'",
   "img-src 'self' data: https:",
-  "connect-src 'self' https://firestore.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+  "connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
   "manifest-src 'self'",
   "form-action 'self'",
   "base-uri 'none'",
@@ -62,8 +62,8 @@ export function Head({ page, lang, dev }: { page: keyof typeof PATHS | "notFound
       <meta name="description" content={description} />
       <meta name="author" content="Marcos Bustamante" />
       <meta name="referrer" content="strict-origin-when-cross-origin" />
-      <meta name="theme-color" content="#0f222d" />
-      <meta name="color-scheme" content="dark" />
+      <meta name="theme-color" content="#ffc21a" />
+      <meta name="color-scheme" content="light" />
       {page === "notFound" ? (
         <meta name="robots" content="noindex" />
       ) : (

@@ -1,10 +1,26 @@
 import { setupConsent, track } from "./analytics";
+import { setupCareer } from "./career";
 import { setupContactForm } from "./contact";
+import { setupFlow } from "./flow";
+import { setupMotion } from "./motion";
+import { setupPit } from "./pit";
 
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
+const find = <T extends HTMLElement>(q: string) => document.querySelector<T>(q);
 
+document.documentElement.classList.add("js");
 setupConsent(byId("cookies")!, byId("cookies-change")!);
 
+const plant = find("[data-plant]");
+if (plant) void import("./factory").then(({ setupFactory }) => setupFactory(plant));
+
+setupMotion();
+const career = byId("experience");
+if (career) setupCareer(career);
+const flow = find(".flow");
+if (flow) setupFlow(flow, byId<HTMLButtonElement>("flow-run")!);
+const pit = find(".pit");
+if (pit) setupPit(pit, find(".pit-filters")!);
 const form = byId<HTMLFormElement>("contact-form");
 if (form) setupContactForm(form, () => track("contact_form_sent"));
 
@@ -13,18 +29,42 @@ document.addEventListener("click", (event) => {
   if (link) track(link.dataset.track!, link.dataset.trackId);
 });
 
-// Menú de móvil: se cierra al elegir una sección, al tocar fuera o con Escape.
-const menu = document.querySelector<HTMLDetailsElement>(".nav-small")!;
-document.addEventListener("click", (event) => {
-  const target = event.target as HTMLElement;
-  if (menu.open && (!menu.contains(target) || target.closest("a"))) menu.open = false;
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && menu.open) {
-    menu.open = false;
-    menu.querySelector("summary")!.focus();
+// El menú marca la sección que se está viendo.
+const links = [...document.querySelectorAll<HTMLAnchorElement>('.nav a[href^="#"]')];
+if (links.length) {
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const link = links.find((a) => a.hash === `#${e.target.id}`)!;
+      if (e.isIntersecting) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+  }, { rootMargin: "-50% 0px -50% 0px" });
+  for (const a of links) io.observe(document.querySelector(a.hash)!);
+}
+
+// Compañeros: se toca una cara y se lee lo que dice.
+const faces = find(".faces");
+faces?.addEventListener("click", (event) => {
+  const button = (event.target as Element).closest("button");
+  if (!button) return;
+  for (const other of faces.querySelectorAll("button")) {
+    other.setAttribute("aria-pressed", String(other === button));
+    byId(other.getAttribute("aria-controls")!)!.dataset.voice = other === button ? "on" : "off";
   }
 });
+
+for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+  button.hidden = !navigator.clipboard;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy!);
+      button.classList.add("is-done");
+      setTimeout(() => button.classList.remove("is-done"), 1800);
+    } catch {
+      // Sin permiso para copiar: la dirección está a la vista.
+    }
+  });
+}
 
 const share = byId<HTMLButtonElement>("share")!;
 share.hidden = !(navigator.share || navigator.clipboard);
@@ -34,9 +74,8 @@ share.addEventListener("click", async () => {
   try {
     if (navigator.share) return await navigator.share(data);
     await navigator.clipboard.writeText(data.url);
-    const label = share.textContent;
-    share.textContent = share.dataset.copied!;
-    setTimeout(() => (share.textContent = label), 2500);
+    share.classList.add("is-done");
+    setTimeout(() => share.classList.remove("is-done"), 1800);
   } catch {
     // La persona ha cerrado el diálogo de compartir.
   }

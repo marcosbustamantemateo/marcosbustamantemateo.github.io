@@ -1,24 +1,21 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { buildWrite, validate } from "../src/client/contact";
+import { mailLinks, validate } from "../src/client/contact";
 
-const good = { name: "Ana", email: "ana@empresa.com", message: "Necesito una API en .NET" };
+const good = { kind: "api", name: "Ana", email: "ana@empresa.com", message: "Necesito una API en .NET" };
 
-test("acepta un mensaje correcto", () => {
+test("acepta un pedido correcto", () => {
   assert.deepEqual(validate(good), []);
 });
 
 test("señala cada campo que falla", () => {
-  assert.deepEqual(validate({ name: "A", email: "ana@empresa", message: "corto" }), ["name", "email", "message"]);
+  assert.deepEqual(validate({ kind: "", name: "A", email: "ana@empresa", message: "corto" }), ["kind", "name", "email", "message"]);
   assert.deepEqual(validate({ ...good, email: "ana empresa@x.com" }), ["email"]);
+  assert.deepEqual(validate({ ...good, email: "ana@x.com,otra@x.com" }), ["email"]);
 });
 
-test("envía justo los campos que admiten las reglas de Firestore", () => {
-  const [write] = buildWrite("demo", "abc", good).writes;
-  const sent = [...Object.keys(write.update.fields), ...write.updateTransforms.map((t) => t.fieldPath)].sort();
-  const rules = readFileSync("firestore.rules", "utf8");
-  const allowed = rules.match(/hasOnly\(\[(.+?)\]\)/)![1].split(",").map((s) => s.trim().replace(/'/g, "")).sort();
-  assert.deepEqual(sent, allowed);
-  assert.equal(write.currentDocument.exists, false);
+test("el correo de reserva lleva el mensaje entero, sin que nada se cuele en la dirección", () => {
+  const { gmail, mail } = mailLinks("yo@x.com", "Pedido: Una API", { ...good, message: "a&bcc=otro@x.com\nñ" });
+  assert.equal(new URL(gmail).searchParams.get("body"), "a&bcc=otro@x.com\nñ\n\nAna\nana@empresa.com");
+  assert.equal(new URL(mail).searchParams.get("bcc"), null);
 });

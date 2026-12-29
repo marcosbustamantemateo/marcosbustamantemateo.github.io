@@ -33,7 +33,7 @@ function Cv({ lang }: { lang: Lang }) {
           <p className="tech">{[...new Set(employer.roles.flatMap((r) => r.technologies))].join(", ")}</p>
         </section>
       ))}
-      <h2>{t.stackTitle}</h2>
+      <h2>{t.stackCvTitle}</h2>
       <dl>
         <div><dt>{t.languages}</dt><dd>{content.languages.map((l) => l.name).join(", ")}</dd></div>
         {content.technologies.map((c) => <div key={c.id}><dt>{c.label[lang]}</dt><dd>{c.technologies.join(", ")}</dd></div>)}
@@ -72,5 +72,4 @@ export const cvStyle = STYLE;
 export const ogText = (lang: Lang) => ({
   name: content.about.name,
   title: content.about.title[lang],
-  subtitle: content.about.subtitle[lang],
 });

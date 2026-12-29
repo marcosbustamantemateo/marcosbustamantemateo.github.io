@@ -1,13 +1,13 @@
 /**
  * Genera, a partir de src/data, los CV en PDF, las imágenes para redes y los iconos.
- * Ejecútalo cuando cambie el contenido y sube los archivos resultantes.
+ * Ejecútalo cuando cambie el contenido y sube los archivos resultantes. Compila antes: la fábrica se fotografía de dist.
  *
  * Necesita Chrome. Si no lo encuentra, indica su ruta en CHROME_PATH.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright-core";
-import { createServer } from "vite";
+import { createServer, preview } from "vite";
 
 const root = path.resolve(import.meta.dirname, "..");
 const server = await createServer({
@@ -36,19 +36,33 @@ const show = async (content: string) => {
 const publicFile = (name: string) => path.join(root, "public", name);
 mkdirSync(publicFile("cv"), { recursive: true });
 
+/** La fábrica de la portada, a medio funcionar y con el fondo transparente. */
+async function factoryPicture() {
+  const site = await preview({ root, preview: { host: "127.0.0.1", port: 4179 } });
+  const home = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+  await home.goto("http://127.0.0.1:4179/");
+  await home.waitForSelector(".is-ready");
+  await home.waitForTimeout(16_000);
+  const picture = await home.evaluate(() => document.querySelector<HTMLCanvasElement>(".plant canvas")!.toDataURL());
+  await home.close();
+  await site.close();
+  return picture;
+}
+const factory = await factoryPicture();
+
 for (const lang of ["es", "en"]) {
   await show(html(cvStyle, cvBody(lang), "CV Marcos Bustamante", lang));
   await page.pdf({ path: publicFile(`cv/marcos-bustamante-cv-${lang}.pdf`), preferCSSPageSize: true, tagged: true });
 
-  const { name, title, subtitle } = ogText(lang);
+  const { name, title } = ogText(lang);
   await page.setViewportSize({ width: 1200, height: 630 });
   await show(html(
-    `body { margin: 0; padding: 84px 80px; height: 630px; box-sizing: border-box; background: #0f222d; color: #eaf2f4; font-family: Archivo }
-     h1 { margin: 0; font-size: 98px; font-stretch: 125%; font-weight: 800; letter-spacing: -.035em; line-height: 1 }
-     h2 { margin: 26px 0 0; font-size: 42px; font-weight: 500; color: #a9c0ca } p { margin: 34px 0 0; font-size: 34px; line-height: 1.4; max-width: 900px }
-     svg { position: absolute; left: 0; bottom: 0 }`,
-    `<h1>${name}</h1><h2>${title}</h2><p>${subtitle}</p>
-     <svg width="1200" height="64"><path fill="#45c7f4" d="M80 42h240v22H80zM330 42h130v22H330zM460 28h110v36H460zM570 14h80v50h-80z"/><path fill="#4fe0a0" d="M660 14h540v50H660z"/></svg>`,
+    `body { margin: 0; position: relative; height: 630px; overflow: hidden; background: #ffc21a; color: #171437; font-family: Archivo }
+     h1 { position: absolute; margin: 0; left: 64px; top: 52px; font-size: 118px; font-stretch: 125%; font-weight: 800; letter-spacing: -.05em; line-height: .88 }
+     h2 { position: absolute; left: 70px; top: 276px; margin: 0; font-size: 36px; font-weight: 700 }
+     img { position: absolute; right: -30px; bottom: 6px; width: 1010px }
+     div { position: absolute; inset: auto 0 0; height: 30px; background: repeating-linear-gradient(-45deg, #171437 0 24px, #fff 24px 48px); border-top: 4px solid #171437 }`,
+    `<img src="${factory}"><h1>${name.replace(" ", "<br>")}</h1><h2>${title}</h2><div></div>`,
   ));
   await page.screenshot({ path: publicFile(`images/og-${lang}.png`) });
 }
@@ -56,8 +70,8 @@ for (const lang of ["es", "en"]) {
 async function icon(size: number) {
   await page.setViewportSize({ width: size, height: size });
   await show(html(
-    `body { margin: 0; height: ${size}px; display: grid; place-items: center; background: #0f222d; color: #eaf2f4; font: 800 ${size * 0.4}px/1 Archivo; font-stretch: 125%; letter-spacing: -.05em }`,
-    "MB",
+    `body { margin: 0; height: ${size}px; display: grid; place-items: center; background: #ffc21a } svg { width: ${size * 0.8}px; height: ${size * 0.8}px }`,
+    `<svg viewBox="0 0 48 52" stroke="#171437" stroke-width="2.5" stroke-linejoin="round"><path fill="#fff" d="M24 2 46 13 24 24 2 13z"/><path fill="#2b59ff" d="M2 13l22 11v26L2 39z"/><path fill="#ff4d3d" d="M46 13 24 24v26l22-11z"/><rect x="${size < 64 ? 7 : 10}" y="${size < 64 ? 17 : 20}" width="${size < 64 ? 34 : 28}" height="${size < 64 ? 23 : 18}" rx="4" fill="#fff"/><text x="24" y="${size < 64 ? 34.5 : 33.6}" text-anchor="middle" fill="#171437" stroke="none" font-family="Archivo" font-weight="800" font-size="${size < 64 ? 17 : 13.5}">MB</text></svg>`,
   ));
   return page.screenshot();
 }

@@ -1,6 +1,6 @@
 /**
  * Contenido público del portfolio. Se lee en el build, nunca en el navegador:
- * la página llega completa y Firestore no puede retrasarla ni dejarla vacía.
+ * la página llega completa y ningún servicio puede retrasarla ni dejarla vacía.
  */
 import about from "@/data/aboutMe.json";
 import work from "@/data/workExperience.json";
@@ -15,12 +15,12 @@ import { parsePeriod, type Period } from "./period";
 type Text = { es: string; en: string };
 interface Item { id: string; order: number }
 interface Work extends Item { company: string; position: Text; period: Text; description: Text; technologies: string[] }
-interface Education extends Item { institution: string; degree: Text; period: Text; description: Text }
+interface Education extends Item { institution: string; degree: Text; period: Text; description: Text; technologies: string[] }
 interface Testimonial extends Item { name: string; initials: string; content: Text; linkedin?: string; imageUrl?: string }
 interface Technology extends Item { label: Text; technologies: string[] }
 interface Project extends Item { title: string; titleEn?: string; description: Text; imageUrl: string; technologies: string[]; link?: string; comingSoon?: boolean }
 
-/** El tipo se declara aquí porque el JSON puede venir del panel, con campos de más o de menos. */
+/** El tipo se declara aquí porque el JSON puede tener campos de más o de menos. */
 const byOrder = <T extends Item>(items: unknown): T[] =>
   [...(items as T[])].sort((a, b) => a.order - b.order);
 
