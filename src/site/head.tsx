@@ -10,7 +10,6 @@ export const CSP = [
   "font-src 'self'",
   "img-src 'self' data: https:",
   "connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
-  "manifest-src 'self'",
   "form-action 'self'",
   "base-uri 'none'",
 ].join("; ");
@@ -89,7 +88,6 @@ export function Head({ page, lang, dev }: { page: keyof typeof PATHS | "notFound
       <link rel="icon" href="/favicon.ico" sizes="32x32" />
       <link rel="icon" href="/images/icon-192.png" type="image/png" sizes="192x192" />
       <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
-      <link rel="manifest" href="/manifest.json" />
       <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       {page === "home" && (
         <script
