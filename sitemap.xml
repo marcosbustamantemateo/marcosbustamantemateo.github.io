@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.marcosbustamantemateo.com/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.marcosbustamantemateo.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.marcosbustamantemateo.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.marcosbustamantemateo.com/" />
+  </url>
+  <url>
+    <loc>https://www.marcosbustamantemateo.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.marcosbustamantemateo.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.marcosbustamantemateo.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.marcosbustamantemateo.com/" />
+  </url>
+  <url>
+    <loc>https://www.marcosbustamantemateo.com/privacidad/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.marcosbustamantemateo.com/privacidad/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.marcosbustamantemateo.com/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.marcosbustamantemateo.com/privacidad/" />
+  </url>
+  <url>
+    <loc>https://www.marcosbustamantemateo.com/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.marcosbustamantemateo.com/privacidad/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.marcosbustamantemateo.com/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.marcosbustamantemateo.com/privacidad/" />
+  </url>
+</urlset>
